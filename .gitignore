@@ -1,0 +1,32 @@
+# Gradle
+.gradle/
+build/
+out/
+.gradle-dist/
+
+# Blockbench MCP (separate tooling repo)
+blockbench-mcp/
+
+# Minecraft run directories
+run/
+runs/
+saves/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.launch
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local configs
+local.properties
