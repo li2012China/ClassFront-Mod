@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "facing=south,part=bl": {
+      "model": "classfrontmod:block/blowoo_screen_bl",
+      "y": 0
+    },
+    "facing=west,part=bl": {
+      "model": "classfrontmod:block/blowoo_screen_bl",
+      "y": 90
+    },
+    "facing=north,part=bl": {
+      "model": "classfrontmod:block/blowoo_screen_bl",
+      "y": 180
+    },
+    "facing=east,part=bl": {
+      "model": "classfrontmod:block/blowoo_screen_bl",
+      "y": 270
+    },
+    "facing=south,part=bm": {
+      "model": "classfrontmod:block/blowoo_screen_bm",
+      "y": 0
+    },
+    "facing=west,part=bm": {
+      "model": "classfrontmod:block/blowoo_screen_bm",
+      "y": 90
+    },
+    "facing=north,part=bm": {
+      "model": "classfrontmod:block/blowoo_screen_bm",
+      "y": 180
+    },
+    "facing=east,part=bm": {
+      "model": "classfrontmod:block/blowoo_screen_bm",
+      "y": 270
+    },
+    "facing=south,part=br": {
+      "model": "classfrontmod:block/blowoo_screen_br",
+      "y": 0
+    },
+    "facing=west,part=br": {
+      "model": "classfrontmod:block/blowoo_screen_br",
+      "y": 90
+    },
+    "facing=north,part=br": {
+      "model": "classfrontmod:block/blowoo_screen_br",
+      "y": 180
+    },
+    "facing=east,part=br": {
+      "model": "classfrontmod:block/blowoo_screen_br",
+      "y": 270
+    },
+    "facing=south,part=tl": {
+      "model": "classfrontmod:block/blowoo_screen_tl",
+      "y": 0
+    },
+    "facing=west,part=tl": {
+      "model": "classfrontmod:block/blowoo_screen_tl",
+      "y": 90
+    },
+    "facing=north,part=tl": {
+      "model": "classfrontmod:block/blowoo_screen_tl",
+      "y": 180
+    },
+    "facing=east,part=tl": {
+      "model": "classfrontmod:block/blowoo_screen_tl",
+      "y": 270
+    },
+    "facing=south,part=tm": {
+      "model": "classfrontmod:block/blowoo_screen_tm",
+      "y": 0
+    },
+    "facing=west,part=tm": {
+      "model": "classfrontmod:block/blowoo_screen_tm",
+      "y": 90
+    },
+    "facing=north,part=tm": {
+      "model": "classfrontmod:block/blowoo_screen_tm",
+      "y": 180
+    },
+    "facing=east,part=tm": {
+      "model": "classfrontmod:block/blowoo_screen_tm",
+      "y": 270
+    },
+    "facing=south,part=tr": {
+      "model": "classfrontmod:block/blowoo_screen_tr",
+      "y": 0
+    },
+    "facing=west,part=tr": {
+      "model": "classfrontmod:block/blowoo_screen_tr",
+      "y": 90
+    },
+    "facing=north,part=tr": {
+      "model": "classfrontmod:block/blowoo_screen_tr",
+      "y": 180
+    },
+    "facing=east,part=tr": {
+      "model": "classfrontmod:block/blowoo_screen_tr",
+      "y": 270
+    }
+  }
+}

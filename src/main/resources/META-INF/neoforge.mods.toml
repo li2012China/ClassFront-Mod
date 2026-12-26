@@ -1,0 +1,44 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="classfrontmod"
+version="1.0.0"
+displayName="班级前线"
+authors="ClassFront"
+logoFile="assets/classfrontmod/textures/gui/title/classfront_logo.png"
+description='''
+班级前线 (ClassFront) —— 一个为 NeoForge 1.21.1 制作的 Minecraft 模组。
+内含 NetherLink（好友列表 / P2P 联机），原作者 MUYU_Twilighter。
+'''
+
+# 内置 NetherLink 的 mixin 配置（标题/暂停界面注入、服务端/客户端连接桥接）
+[[mixins]]
+config="netherlink.mixins.json"
+
+# 本模组自己的 mixin（客户端聊天桥：读取 e4mc 分配的公网域名）
+[[mixins]]
+config="classfrontmod.mixins.json"
+
+[[dependencies.classfrontmod]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.classfrontmod]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+# 内嵌随本模组一起加载（META-INF/jarjar），声明成软依赖只为保证加载顺序
+[[dependencies.classfrontmod]]
+modId="sound_physics_remastered"
+type="optional"
+versionRange="[1.4.10,)"
+ordering="AFTER"
+side="BOTH"

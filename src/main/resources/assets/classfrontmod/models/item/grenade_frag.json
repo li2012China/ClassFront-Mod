@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "classfrontmod:item/grenade_frag"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "classfrontmod:primed": 1.0
+      },
+      "model": "classfrontmod:item/grenade_frag_primed"
+    }
+  ]
+}

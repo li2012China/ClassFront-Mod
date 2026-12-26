@@ -1,0 +1,26 @@
+[
+  {
+    "name": "default",
+    "top": "classfrontmod:textures/crosshairs/default/top.png",
+    "bottom": "classfrontmod:textures/crosshairs/default/bottom.png",
+    "left": "classfrontmod:textures/crosshairs/default/left.png",
+    "right": "classfrontmod:textures/crosshairs/default/right.png",
+    "middle": "classfrontmod:textures/crosshairs/default/middle.png"
+  },
+  {
+    "name": "red",
+    "top": "classfrontmod:textures/crosshairs/red/top.png",
+    "bottom": "classfrontmod:textures/crosshairs/red/bottom.png",
+    "left": "classfrontmod:textures/crosshairs/red/left.png",
+    "right": "classfrontmod:textures/crosshairs/red/right.png",
+    "middle": "classfrontmod:textures/crosshairs/red/middle.png"
+  },
+  {
+    "name": "short",
+    "top": "classfrontmod:textures/crosshairs/short/top.png",
+    "bottom": "classfrontmod:textures/crosshairs/short/bottom.png",
+    "left": "classfrontmod:textures/crosshairs/short/left.png",
+    "right": "classfrontmod:textures/crosshairs/short/right.png",
+    "middle": "classfrontmod:textures/crosshairs/short/middle.png"
+  }
+]

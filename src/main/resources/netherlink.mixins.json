@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cool.muyucloud.netherlink.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CommandSourceStackMixin",
+    "MinecraftServerMixin"
+  ],
+  "client": [
+    "IntegratedServerMixin",
+    "MinecraftMixin",
+    "PauseScreenMixin",
+    "ShareToLanScreenMixin",
+    "TitleScreenMixin",
+    "FriendsAvatarMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

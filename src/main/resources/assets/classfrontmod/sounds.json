@@ -1,0 +1,3721 @@
+{
+ "gun_shot": {
+  "subtitle": "classfrontmod.subtitle.gun_shot",
+  "sounds": [
+   "classfrontmod:gun_shot"
+  ]
+ },
+ "gun_reload": {
+  "subtitle": "classfrontmod.subtitle.gun_reload",
+  "sounds": [
+   "classfrontmod:gun_reload"
+  ]
+ },
+ "item.gun.ak74.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/ak74/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.ak74.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/ak74/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.ak74.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/ak74/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.ak74.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/ak74/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.bar.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/bar/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.bar.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/bar/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.bar.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/bar/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.bar.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/bar/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.batr.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/batr/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.batr.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/batr/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.batr.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/batr/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.bazooka.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/bazooka/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.beretta_m1934.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/beretta_m1934/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.beretta_m1934.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/beretta_m1934/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.beretta_m1934.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/beretta_m1934/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.blyskawica.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/blyskawica/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.blyskawica.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/blyskawica/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.blyskawica.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/blyskawica/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.bren_mk2.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/bren_mk2/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.bren_mk2.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/bren_mk2/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.bren_mk2.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/bren_mk2/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.brownbess.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/brownbess/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.brownbess.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/brownbess/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.browning30.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/browning30/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.browning30.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/browning30/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.browning30.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/browning30/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.browning_a5.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/browning_a5/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.browning_a5.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/browning_a5/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.browning_a5.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/browning_a5/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.browning_hipower.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/browning_hipower/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.browning_hipower.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/browning_hipower/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.browning_hipower.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/browning_hipower/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.carcano_m38.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/carcano_m38/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.carcano_m91ts_carbine.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/carcano_m91ts_carbine/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.colt.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/colt/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.colt.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/colt/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.colt.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/colt/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.de_lisle_carbine.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/de_lisle_carbine/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.de_lisle_carbine.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/de_lisle_carbine/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.de_lisle_carbine.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/de_lisle_carbine/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.dp28.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/dp28/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.dp28.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/dp28/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fb_vis.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/fb_vis/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.fb_vis.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/fb_vis/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fb_vis.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/fb_vis/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fg42.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/fg42/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.fg42.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/fg42/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.fg42.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/fg42/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fiat_revelli.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/fiat_revelli/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.flammenwerfer_34.fire0": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/fire0"
+  ]
+ },
+ "item.gun.flammenwerfer_34.fire1": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/fire1"
+  ]
+ },
+ "item.gun.flammenwerfer_34.fire2": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/fire2"
+  ]
+ },
+ "item.gun.flammenwerfer_34.ignite": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/ignite"
+  ]
+ },
+ "item.gun.flammenwerfer_34.ignite_start0": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/ignite_start0"
+  ]
+ },
+ "item.gun.flammenwerfer_34.ignite_start1": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/ignite_start1"
+  ]
+ },
+ "item.gun.flammenwerfer_34.last": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/last"
+  ]
+ },
+ "item.gun.flammenwerfer_34.post": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/post"
+  ]
+ },
+ "item.gun.flammenwerfer_34.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.flammenwerfer_34.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/flammenwerfer_34/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fn_model_1910.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/fn_model_1910/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.fn_model_1910.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/fn_model_1910/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fn_model_1910.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/fn_model_1910/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.fusil_1917.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/fusil_1917/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.fusil_1917.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/fusil_1917/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.gewehr_43.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/gewehr_43/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.gewehr_43.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/gewehr_43/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.gewehr_43.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/gewehr_43/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.glisenti_model_1910.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/glisenti_model_1910/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.glisenti_model_1910.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/glisenti_model_1910/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.glisenti_model_1910.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/glisenti_model_1910/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.greasegun.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/greasegun/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.greasegun.fire_suppressor": {
+  "sounds": [
+   "classfrontmod:item/gun/greasegun/fire_suppressor"
+  ]
+ },
+ "item.gun.greasegun.pre_suppressor": {
+  "sounds": [
+   "classfrontmod:item/gun/greasegun/pre_suppressor"
+  ]
+ },
+ "item.gun.greasegun.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/greasegun/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.howell.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/howell/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.howell.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/howell/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.howell.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/howell/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.kar98k.bolt": {
+  "sounds": [
+   "classfrontmod:item/gun/kar98k/bolt"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.kar98k.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/kar98k/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.kar98k.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/kar98k/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.kar98k.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/kar98k/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.kbk_wz_29.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/kbk_wz_29/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.kbk_wz_29.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/kbk_wz_29/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.kis.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/kis/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.kis.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/kis/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.kis.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/kis/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.kop_pal.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/kop_pal/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.kop_pal.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/kop_pal/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.lebel_1886.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/lebel_1886/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.lebel_1886.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/lebel_1886/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.lee_enfield_mk1.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/lee_enfield_mk1/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.lee_enfield_mk1.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/lee_enfield_mk1/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.lee_enfield_turner.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/lee_enfield_turner/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.lee_enfield_turner.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/lee_enfield_turner/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.lewisgun.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/lewisgun/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.lewisgun.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/lewisgun/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.luger.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/luger/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.luger.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/luger/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.luger.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/luger/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1928a1_thompson.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m1928a1_thompson/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m1928a1_thompson.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/m1928a1_thompson/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.m1928a1_thompson.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m1928a1_thompson/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1928a1_thompson.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/m1928a1_thompson/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1_carbine.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_carbine/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m1_carbine.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_carbine/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.m1_carbine.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_carbine/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1_garand.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_garand/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m1_garand.ping": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_garand/ping"
+  ]
+ },
+ "item.gun.m1_garand.ping_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_garand/ping_stereo"
+  ]
+ },
+ "item.gun.m1_garand.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_garand/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.m1_garand.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_garand/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1_garand.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/m1_garand/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1a1_thompson.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m1a1_thompson/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m1a1_thompson.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/m1a1_thompson/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.m1a1_thompson.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m1a1_thompson/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m1a1_thompson.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/m1a1_thompson/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m2_carbine.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_carbine/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m2_carbine.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_carbine/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m2_flamethrower.fire0": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/fire0"
+  ]
+ },
+ "item.gun.m2_flamethrower.fire1": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/fire1"
+  ]
+ },
+ "item.gun.m2_flamethrower.fire2": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/fire2"
+  ]
+ },
+ "item.gun.m2_flamethrower.ignite": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/ignite"
+  ]
+ },
+ "item.gun.m2_flamethrower.ignite_start0": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/ignite_start0"
+  ]
+ },
+ "item.gun.m2_flamethrower.ignite_start1": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/ignite_start1"
+  ]
+ },
+ "item.gun.m2_flamethrower.last": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/last"
+  ]
+ },
+ "item.gun.m2_flamethrower.post": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/post"
+  ]
+ },
+ "item.gun.m2_flamethrower.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.m2_flamethrower.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m2_flamethrower/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m30.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m30/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m30.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m30/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.m4a4.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/m4a4/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.m4a4.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/m4a4/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.m4a4.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/m4a4/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mac_mle_1931.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mac_mle_1931/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mac_mle_1931.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mac_mle_1931/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mac_mle_1931.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mac_mle_1931/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mas_38.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mas_38/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mas_38.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mas_38/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mas_38.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mas_38/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mauser_c96.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_c96/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mauser_c96.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_c96/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mauser_c96.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_c96/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mauser_m712.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_m712/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mauser_m712.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_m712/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mauser_m712.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_m712/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mauser_m712.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/mauser_m712/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.melon_cannon.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/melon_cannon/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.melon_cannon.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/melon_cannon/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mg34.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/mg34/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mg34.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mg34/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mg34.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mg34/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mg34.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mg34/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mg42.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mg42/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mg42.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mg42/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mg42.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mg42/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.model_1930.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/model_1930/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.model_1930.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/model_1930/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.model_1930.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/model_1930/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.model_1935.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/model_1935/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.model_1935.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/model_1935/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.model_38.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/model_38/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.model_38.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/model_38/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.model_38.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/model_38/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.model_38.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/model_38/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.modele_1892_revolver.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/modele_1892_revolver/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.modele_1892_revolver.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/modele_1892_revolver/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.modele_1892_revolver.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/modele_1892_revolver/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mosin_nagant.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mosin_nagant/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mosin_nagant.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mosin_nagant/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mp40.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/mp40/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mp40.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mp40/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mp40.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/mp40/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.mp40.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mp40/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mp40.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/mp40/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mp41.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mp41/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mp_3008.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/mp_3008/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.mp_3008.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/mp_3008/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.mp_3008.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/mp_3008/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.nagant_m1895.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/nagant_m1895/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.nagant_m1895.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/nagant_m1895/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.nagant_m1895.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/nagant_m1895/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.panzerbuchse39.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerbuchse39/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.panzerbuchse39.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerbuchse39/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.panzerbuchse39.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerbuchse39/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.panzerbuchse39.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerbuchse39/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.panzerfaust.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerfaust/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.panzerfaust.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerfaust/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.panzerschreck.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/panzerschreck/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.piat.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/piat/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.piat.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/piat/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.pistolet_automatique_modele_1935a.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/pistolet_automatique_modele_1935a/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.pistolet_automatique_modele_1935a.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/pistolet_automatique_modele_1935a/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.pistolet_automatique_modele_1935a.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/pistolet_automatique_modele_1935a/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.pps43.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/pps43/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.pps43.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/pps43/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.pps43.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/pps43/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.ppsh.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/ppsh/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.ppsh.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/ppsh/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.ppsh.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/ppsh/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.ptrs.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/ptrs/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.ptrs.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/ptrs/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.add.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/add/pistol"
+  ]
+ },
+ "item.gun.shared.add.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/add/rifle"
+  ]
+ },
+ "item.gun.shared.add.rifle_semi": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/add/rifle_semi"
+  ]
+ },
+ "item.gun.shared.add.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/add/smg"
+  ]
+ },
+ "item.gun.shared.bullet.lmg0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg0"
+  ]
+ },
+ "item.gun.shared.bullet.lmg1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg1"
+  ]
+ },
+ "item.gun.shared.bullet.lmg2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg2"
+  ]
+ },
+ "item.gun.shared.bullet.lmg3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg3"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_dirt0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_dirt0"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_dirt1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_dirt1"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_dirt2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_dirt2"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_metal_0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_metal_0"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_metal_1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_metal_1"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_metal_2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_metal_2"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_metal_3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_metal_3"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water0"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water1"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water2"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water3"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water4"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water5": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water5"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_water6": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_water6"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood0"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood1"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood2"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood3"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood4"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood5": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood5"
+  ]
+ },
+ "item.gun.shared.bullet.lmg_wood6": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/lmg_wood6"
+  ]
+ },
+ "item.gun.shared.bullet.shotgun0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/shotgun0"
+  ]
+ },
+ "item.gun.shared.bullet.shotgun1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/shotgun1"
+  ]
+ },
+ "item.gun.shared.bullet.shotgun2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/shotgun2"
+  ]
+ },
+ "item.gun.shared.bullet.shotgun3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/shotgun3"
+  ]
+ },
+ "item.gun.shared.bullet.vehicle0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/vehicle0"
+  ]
+ },
+ "item.gun.shared.bullet.vehicle1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/vehicle1"
+  ]
+ },
+ "item.gun.shared.bullet.vehicle2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/vehicle2"
+  ]
+ },
+ "item.gun.shared.bullet.vehicle3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/vehicle3"
+  ]
+ },
+ "item.gun.shared.bullet.vehicle4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/bullet/vehicle4"
+  ]
+ },
+ "item.gun.shared.corebass.close.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/lmg"
+  ]
+ },
+ "item.gun.shared.corebass.close.m1garand": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/m1garand"
+  ]
+ },
+ "item.gun.shared.corebass.close.mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/mg"
+  ]
+ },
+ "item.gun.shared.corebass.close.mg34": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/mg34"
+  ]
+ },
+ "item.gun.shared.corebass.close.mg42": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/mg42"
+  ]
+ },
+ "item.gun.shared.corebass.close.mp40": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/mp40"
+  ]
+ },
+ "item.gun.shared.corebass.close.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/pistol"
+  ]
+ },
+ "item.gun.shared.corebass.close.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/rifle"
+  ]
+ },
+ "item.gun.shared.corebass.close.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/smg"
+  ]
+ },
+ "item.gun.shared.corebass.close.stg44": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/close/stg44"
+  ]
+ },
+ "item.gun.shared.corebass.distant.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/distant/lmg"
+  ]
+ },
+ "item.gun.shared.corebass.distant.mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/distant/mg"
+  ]
+ },
+ "item.gun.shared.corebass.distant.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/distant/pistol"
+  ]
+ },
+ "item.gun.shared.corebass.distant.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/distant/rifle"
+  ]
+ },
+ "item.gun.shared.corebass.distant.rocket": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/distant/rocket"
+  ]
+ },
+ "item.gun.shared.corebass.distant.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/corebass/distant/smg"
+  ]
+ },
+ "item.gun.shared.deploy.deploy0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/deploy0"
+  ]
+ },
+ "item.gun.shared.deploy.deploy1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/deploy1"
+  ]
+ },
+ "item.gun.shared.deploy.deploy2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/deploy2"
+  ]
+ },
+ "item.gun.shared.deploy.deploy3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/deploy3"
+  ]
+ },
+ "item.gun.shared.deploy.deploy4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/deploy4"
+  ]
+ },
+ "item.gun.shared.deploy.undeploy0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/undeploy0"
+  ]
+ },
+ "item.gun.shared.deploy.undeploy1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/undeploy1"
+  ]
+ },
+ "item.gun.shared.deploy.undeploy2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/undeploy2"
+  ]
+ },
+ "item.gun.shared.deploy.undeploy3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/undeploy3"
+  ]
+ },
+ "item.gun.shared.deploy.undeploy4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/deploy/undeploy4"
+  ]
+ },
+ "item.gun.shared.dryfire.at": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/at"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.carbine": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/carbine"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/lmg"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/mg"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/pistol"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.revolver": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/revolver"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/rifle"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.shotgun": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/shotgun"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.dryfire.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/dryfire/smg"
+  ],
+  "volume": 0.8,
+  "attenuation_distance": 20
+ },
+ "item.gun.shared.earlysnap.bren": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/earlysnap/bren"
+  ]
+ },
+ "item.gun.shared.earlysnap.m1carbine": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/earlysnap/m1carbine"
+  ]
+ },
+ "item.gun.shared.earlysnap.m1garand": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/earlysnap/m1garand"
+  ]
+ },
+ "item.gun.shared.earlysnap.mosin": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/earlysnap/mosin"
+  ]
+ },
+ "item.gun.shared.earlysnap.mp40": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/earlysnap/mp40"
+  ]
+ },
+ "item.gun.shared.earlysnap.stg44": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/earlysnap/stg44"
+  ]
+ },
+ "item.gun.shared.echo.close.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo0"
+  ]
+ },
+ "item.gun.shared.echo.close.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo1"
+  ]
+ },
+ "item.gun.shared.echo.close.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo2"
+  ]
+ },
+ "item.gun.shared.echo.close.echo_self0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo_self0"
+  ]
+ },
+ "item.gun.shared.echo.close.echo_self1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo_self1"
+  ]
+ },
+ "item.gun.shared.echo.close.echo_self2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo_self2"
+  ]
+ },
+ "item.gun.shared.echo.close.echo_self3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo_self3"
+  ]
+ },
+ "item.gun.shared.echo.close.echo_self4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/echo_self4"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_mg"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_pistol"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_rifle"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_mg"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_mg_open": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_mg_open"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_open": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_open"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_pistol"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_pistol_open": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_pistol_open"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_rifle"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_rifle_open": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_rifle_open"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_self_smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_self_smg"
+  ]
+ },
+ "item.gun.shared.echo.close.indoors.echo_smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/indoors/echo_smg"
+  ]
+ },
+ "item.gun.shared.echo.close.suppressor.echo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/suppressor/echo"
+  ]
+ },
+ "item.gun.shared.echo.close.suppressor.echo_self": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/close/suppressor/echo_self"
+  ]
+ },
+ "item.gun.shared.echo.distant.at.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/at/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.at.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/at/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.at.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/at/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.at.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/at/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.echo_indoors": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/echo_indoors"
+  ]
+ },
+ "item.gun.shared.echo.distant.echo_indoors_mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/echo_indoors_mg"
+  ]
+ },
+ "item.gun.shared.echo.distant.echo_indoors_pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/echo_indoors_pistol"
+  ]
+ },
+ "item.gun.shared.echo.distant.echo_indoors_rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/echo_indoors_rifle"
+  ]
+ },
+ "item.gun.shared.echo.distant.echo_indoors_smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/echo_indoors_smg"
+  ]
+ },
+ "item.gun.shared.echo.distant.kar98k.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/kar98k/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.kar98k.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/kar98k/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.kar98k.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/kar98k/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.kar98k.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/kar98k/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.leeenfield.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/leeenfield/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.leeenfield.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/leeenfield/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.leeenfield.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/leeenfield/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.leeenfield.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/leeenfield/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.leeenfield.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/leeenfield/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.lewisgun.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lewisgun/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.lewisgun.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lewisgun/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.lewisgun.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lewisgun/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.lewisgun.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lewisgun/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.lewisgun.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lewisgun/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.lewisgun.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lewisgun/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.lmg.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lmg/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.lmg.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lmg/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.lmg.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lmg/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.lmg.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lmg/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.lmg.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lmg/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.lmg.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/lmg/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1carbine.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1carbine/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1carbine.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1carbine/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1carbine.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1carbine/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1carbine.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1carbine/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1garand.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1garand/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1garand.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1garand/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1garand.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1garand/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.m1garand.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m1garand/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.m3.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m3/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.m3.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m3/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.m3.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m3/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.m3.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m3/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.m3.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m3/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.m3.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/m3/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.meloncannon.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/meloncannon/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.meloncannon.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/meloncannon/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg42.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg42/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg42.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg42/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg42.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg42/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg42.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg42/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg42.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg42/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.mg42.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mg42/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.mosin.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mosin/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.mosin.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mosin/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.mosin.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mosin/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.mosin.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mosin/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.mp40.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mp40/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.mp40.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mp40/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.mp40.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mp40/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.mp40.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/mp40/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo5": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo5"
+  ]
+ },
+ "item.gun.shared.echo.distant.musket.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/musket/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.pistol.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pistol/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.pistol.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pistol/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.pistol.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pistol/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.pistol.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pistol/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.pistol.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pistol/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.pistol.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pistol/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.pps43.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pps43/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.pps43.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pps43/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.pps43.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pps43/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.pps43.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pps43/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.pps43.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pps43/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.pps43.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/pps43/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.revolver.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/revolver/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.revolver.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/revolver/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.revolver.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/revolver/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.revolver.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/revolver/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.revolver.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/revolver/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.revolver.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/revolver/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle_semi.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle_semi/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle_semi.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle_semi/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle_semi.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle_semi/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle_semi.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle_semi/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle_semi.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle_semi/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.rifle_semi.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rifle_semi/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.rocket.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rocket/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.rocket.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rocket/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.rocket.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rocket/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.rocket.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rocket/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.rocket.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/rocket/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.shotgun.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/shotgun/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.shotgun.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/shotgun/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.shotgun.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/shotgun/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.shotgun.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/shotgun/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.shotgun.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/shotgun/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.shotgun.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/shotgun/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.smg.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/smg/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.smg.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/smg/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.smg.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/smg/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.smg.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/smg/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.smg.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/smg/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.smg.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/smg/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.springfield.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/springfield/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.springfield.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/springfield/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.springfield.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/springfield/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.springfield.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/springfield/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.stenmk2.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/stenmk2/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.stenmk2.echo1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/stenmk2/echo1"
+  ]
+ },
+ "item.gun.shared.echo.distant.stenmk2.echo2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/stenmk2/echo2"
+  ]
+ },
+ "item.gun.shared.echo.distant.stenmk2.echo3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/stenmk2/echo3"
+  ]
+ },
+ "item.gun.shared.echo.distant.stenmk2.echo4": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/stenmk2/echo4"
+  ]
+ },
+ "item.gun.shared.echo.distant.stenmk2.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/stenmk2/echo_stereo"
+  ]
+ },
+ "item.gun.shared.echo.distant.suppressor.echo0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/suppressor/echo0"
+  ]
+ },
+ "item.gun.shared.echo.distant.suppressor.echo_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/echo/distant/suppressor/echo_stereo"
+  ]
+ },
+ "item.gun.shared.firemode0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/firemode0"
+  ]
+ },
+ "item.gun.shared.firemode1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/firemode1"
+  ]
+ },
+ "item.gun.shared.firemode2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/firemode2"
+  ]
+ },
+ "item.gun.shared.foley.arm.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/arm/lmg"
+  ]
+ },
+ "item.gun.shared.foley.arm.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/arm/pistol"
+  ]
+ },
+ "item.gun.shared.foley.arm.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/arm/rifle"
+  ]
+ },
+ "item.gun.shared.foley.arm.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/arm/smg"
+  ]
+ },
+ "item.gun.shared.foley.equip.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/equip/pistol"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.foley.equip.revolver": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/equip/revolver"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.foley.equip.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/equip/rifle"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.foley.equip.rocket": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/equip/rocket"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.foley.equip.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/foley/equip/smg"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.lastround.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lastround/lmg"
+  ]
+ },
+ "item.gun.shared.lastround.mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lastround/mg"
+  ]
+ },
+ "item.gun.shared.lastround.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lastround/pistol"
+  ]
+ },
+ "item.gun.shared.lastround.shotgun": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lastround/shotgun"
+  ]
+ },
+ "item.gun.shared.lastround.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lastround/smg"
+  ]
+ },
+ "item.gun.shared.lfe.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lfe/lmg"
+  ]
+ },
+ "item.gun.shared.lfe.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lfe/pistol"
+  ]
+ },
+ "item.gun.shared.lfe.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lfe/rifle"
+  ]
+ },
+ "item.gun.shared.lfe.rpg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/lfe/rpg"
+  ]
+ },
+ "item.gun.shared.nose.nose": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/nose/nose"
+  ]
+ },
+ "item.gun.shared.nose.nose_stereo": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/nose/nose_stereo"
+  ]
+ },
+ "item.gun.shared.overheat": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/overheat"
+  ]
+ },
+ "item.gun.shared.rattle.lmg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/rattle/lmg"
+  ]
+ },
+ "item.gun.shared.rattle.mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/rattle/mg"
+  ]
+ },
+ "item.gun.shared.rattle.mg42": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/rattle/mg42"
+  ]
+ },
+ "item.gun.shared.rattle.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/rattle/smg"
+  ]
+ },
+ "item.gun.shared.reload.bolt.bolt": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt/bolt"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bolt_back0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt_back0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bolt_back1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt_back1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bolt_back2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt_back2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bolt_forward0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt_forward0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bolt_forward1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt_forward1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bolt_forward2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bolt_forward2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bullet_rifle0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bullet_rifle0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bullet_rifle1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bullet_rifle1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bullet_rifle2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bullet_rifle2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.bullet_rifle3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/bullet_rifle3"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.pump": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/pump"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.pump_back": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/pump_back"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.pump_forward": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/pump_forward"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.shell0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/shell0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.shell1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/shell1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.shell2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/shell2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.shell3": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/shell3"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_bolt_back0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_bolt_back0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_bolt_back1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_bolt_back1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_bolt_back2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_bolt_back2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_bolt_forward0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_bolt_forward0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_bolt_forward1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_bolt_forward1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_bolt_forward2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_bolt_forward2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_mag_in0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_mag_in0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_mag_in1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_mag_in1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_mag_in2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_mag_in2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_mag_out0": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_mag_out0"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_mag_out1": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_mag_out1"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.smg_mag_out2": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/smg_mag_out2"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.sten_bolt": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/sten_bolt"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.reload.winchester_lever": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/reload/winchester_lever"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.shared.towards.mg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/towards/mg"
+  ]
+ },
+ "item.gun.shared.towards.pistol": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/towards/pistol"
+  ]
+ },
+ "item.gun.shared.towards.rifle": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/towards/rifle"
+  ]
+ },
+ "item.gun.shared.towards.smg": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/towards/smg"
+  ]
+ },
+ "item.gun.shared.zoom.mg.in": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/mg/in"
+  ]
+ },
+ "item.gun.shared.zoom.mg.out": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/mg/out"
+  ]
+ },
+ "item.gun.shared.zoom.pistol.in": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/pistol/in"
+  ]
+ },
+ "item.gun.shared.zoom.pistol.out": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/pistol/out"
+  ]
+ },
+ "item.gun.shared.zoom.rifle.in": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/rifle/in"
+  ]
+ },
+ "item.gun.shared.zoom.rifle.out": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/rifle/out"
+  ]
+ },
+ "item.gun.shared.zoom.smg.in": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/smg/in"
+  ]
+ },
+ "item.gun.shared.zoom.smg.out": {
+  "sounds": [
+   "classfrontmod:item/gun/shared/zoom/smg/out"
+  ]
+ },
+ "item.gun.springfield.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/springfield/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.sten_mk2.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/sten_mk2/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.sten_mk2.fire_suppressor": {
+  "sounds": [
+   "classfrontmod:item/gun/sten_mk2/fire_suppressor"
+  ]
+ },
+ "item.gun.sten_mk2.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/sten_mk2/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.sten_mk2.pre_suppressor": {
+  "sounds": [
+   "classfrontmod:item/gun/sten_mk2/pre_suppressor"
+  ]
+ },
+ "item.gun.sten_mk2.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/sten_mk2/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.sten_mk2.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/sten_mk2/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.stg44.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/stg44/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.stg44.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/stg44/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.stg44.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/stg44/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.stg44.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/stg44/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.tokarev_avt40.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_avt40/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.tokarev_avt40.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_avt40/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.tokarev_svt40.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_svt40/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.tokarev_svt40.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_svt40/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.tokarev_tt33.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_tt33/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.tokarev_tt33.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_tt33/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.tokarev_tt33.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/tokarev_tt33/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.trenchgun.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/trenchgun/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.trenchgun.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/trenchgun/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.trenchgun.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/trenchgun/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type100.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type100/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type100.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type100/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type100.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/type100/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type11.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type11/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type11.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type11/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type14.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type14/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type14.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type14/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type14.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/type14/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type18_shotgun.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type18_shotgun/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type18_shotgun.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/type18_shotgun/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.type18_shotgun.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type18_shotgun/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type26.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type26/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type26.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type26/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type38.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type38/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type38.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/type38/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.type4.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type4/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type4.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type4/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type4_70mm.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type4_70mm/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type4_70mm.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type4_70mm/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type92.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/type92/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type92.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type92/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type92.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type92/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type94.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type94/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type94.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type94/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type94.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/type94/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type96.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/type96/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type96.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type96/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type96.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/type96/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.type96.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type96/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type98.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type98/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type98.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type98/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.type99.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/type99/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.type99.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/type99/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.vickers_k.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/vickers_k/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.vickers_k.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/vickers_k/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.walther_p38.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/walther_p38/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.walther_p38.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/walther_p38/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.walther_p38.reload_empty": {
+  "sounds": [
+   "classfrontmod:item/gun/walther_p38/reload_empty"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.webley_mk6.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/webley_mk6/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.webley_mk6.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/webley_mk6/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.webley_mk6.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/webley_mk6/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.welrod.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/welrod/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.welrod.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/welrod/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.welrod.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/welrod/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.welrod.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/welrod/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.winchester_1895.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/winchester_1895/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.winchester_1895.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/winchester_1895/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.wz_35.equip": {
+  "sounds": [
+   "classfrontmod:item/gun/wz_35/equip"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.wz_35.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/wz_35/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.wz_35.pre": {
+  "sounds": [
+   "classfrontmod:item/gun/wz_35/pre"
+  ],
+  "volume": 0.7
+ },
+ "item.gun.wz_35.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/wz_35/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "item.gun.zb26.fire": {
+  "sounds": [
+   "classfrontmod:item/gun/zb26/fire"
+  ],
+  "attenuation_distance": 72
+ },
+ "item.gun.zb26.reload": {
+  "sounds": [
+   "classfrontmod:item/gun/zb26/reload"
+  ],
+  "volume": 0.9,
+  "attenuation_distance": 24
+ },
+ "music.menu": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/menu",
+    "stream": true
+   }
+  ]
+ },
+ "entity.corpse.fly0": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly0"
+  ],
+  "volume": 0.6
+ },
+ "entity.corpse.fly1": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly1"
+  ],
+  "volume": 0.6
+ },
+ "entity.corpse.fly2": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly2"
+  ],
+  "volume": 0.6
+ },
+ "entity.corpse.fly3": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly3"
+  ],
+  "volume": 0.6
+ },
+ "entity.corpse.fly4": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly4"
+  ],
+  "volume": 0.6
+ },
+ "entity.corpse.fly5": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly5"
+  ],
+  "volume": 0.6
+ },
+ "entity.corpse.fly6": {
+  "sounds": [
+   "classfrontmod:entity/corpse/fly6"
+  ],
+  "volume": 0.6
+ },
+ "match.capture.captured": {
+  "subtitle": "classfrontmod.subtitle.match.capture",
+  "sounds": [
+   "classfrontmod:match/capturepoint/captured0",
+   "classfrontmod:match/capturepoint/captured1",
+   "classfrontmod:match/capturepoint/captured2",
+   "classfrontmod:match/capturepoint/captured3",
+   "classfrontmod:match/capturepoint/captured4"
+  ]
+ },
+ "match.capture.lost": {
+  "subtitle": "classfrontmod.subtitle.match.lost",
+  "sounds": [
+   "classfrontmod:match/capturepoint/captured4"
+  ]
+ },
+ "match.capture.siren": {
+  "sounds": [
+   "classfrontmod:match/capturepoint/siren"
+  ]
+ },
+ "match.capture.tick": {
+  "sounds": [
+   "classfrontmod:match/capturepoint/tick"
+  ]
+ },
+ "match.ammo.refill": {
+  "sounds": [
+   "classfrontmod:match/ammopoint/refill0",
+   "classfrontmod:match/ammopoint/refill1",
+   "classfrontmod:match/ammopoint/refill2"
+  ]
+ },
+ "music.warmup": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/sets/europe/warmup",
+    "stream": true
+   }
+  ]
+ },
+ "music.start": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/sets/europe/start",
+    "stream": true
+   }
+  ]
+ },
+ "music.suspense.one": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/sets/europe/suspense_one",
+    "stream": true
+   }
+  ]
+ },
+ "music.suspense.two": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/sets/europe/suspense_two",
+    "stream": true
+   }
+  ]
+ },
+ "music.suspense.three": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/sets/europe/suspense_three",
+    "stream": true
+   }
+  ]
+ },
+ "music.conclude": {
+  "sounds": [
+   {
+    "name": "classfrontmod:music/sets/europe/conclude",
+    "stream": true
+   }
+  ]
+ },
+ "gui.update.start": {
+  "sounds": [
+   "classfrontmod:gui/update/start"
+  ]
+ },
+ "gui.update.complete": {
+  "sounds": [
+   "classfrontmod:gui/update/complete"
+  ]
+ },
+ "item.grenade.pin": {
+  "subtitle": "classfrontmod.subtitle.grenade_pin",
+  "sounds": [
+   "classfrontmod:item/grenade/pin0",
+   "classfrontmod:item/grenade/pin1",
+   "classfrontmod:item/grenade/pin2"
+  ],
+  "attenuation_distance": 16
+ },
+ "item.grenade.throw": {
+  "subtitle": "classfrontmod.subtitle.grenade_throw",
+  "sounds": [
+   "classfrontmod:item/grenade/throw0",
+   "classfrontmod:item/grenade/throw1",
+   "classfrontmod:item/grenade/throw2"
+  ],
+  "attenuation_distance": 16
+ }
+,
+ "item.gun.bullet.pass": {
+  "sounds": [
+    "classfrontmod:item/gun/bullet/pass0",
+    "classfrontmod:item/gun/bullet/pass1",
+    "classfrontmod:item/gun/bullet/pass2",
+    "classfrontmod:item/gun/bullet/pass3",
+    "classfrontmod:item/gun/bullet/pass4",
+    "classfrontmod:item/gun/bullet/pass5",
+    "classfrontmod:item/gun/bullet/pass6",
+    "classfrontmod:item/gun/bullet/pass7",
+    "classfrontmod:item/gun/bullet/pass8",
+    "classfrontmod:item/gun/bullet/pass9",
+    "classfrontmod:item/gun/bullet/pass10",
+    "classfrontmod:item/gun/bullet/pass11",
+    "classfrontmod:item/gun/bullet/pass12",
+    "classfrontmod:item/gun/bullet/pass13",
+    "classfrontmod:item/gun/bullet/pass14",
+    "classfrontmod:item/gun/bullet/pass15",
+    "classfrontmod:item/gun/bullet/pass16",
+    "classfrontmod:item/gun/bullet/pass17",
+    "classfrontmod:item/gun/bullet/pass18",
+    "classfrontmod:item/gun/bullet/pass19",
+    "classfrontmod:item/gun/bullet/pass20",
+    "classfrontmod:item/gun/bullet/pass21",
+    "classfrontmod:item/gun/bullet/pass22",
+    "classfrontmod:item/gun/bullet/pass23",
+    "classfrontmod:item/gun/bullet/pass24",
+    "classfrontmod:item/gun/bullet/pass25",
+    "classfrontmod:item/gun/bullet/pass26",
+    "classfrontmod:item/gun/bullet/pass27",
+    "classfrontmod:item/gun/bullet/pass28",
+    "classfrontmod:item/gun/bullet/pass29",
+    "classfrontmod:item/gun/bullet/pass30",
+    "classfrontmod:item/gun/bullet/pass31",
+    "classfrontmod:item/gun/bullet/pass32",
+    "classfrontmod:item/gun/bullet/pass33",
+    "classfrontmod:item/gun/bullet/pass34",
+    "classfrontmod:item/gun/bullet/pass35",
+    "classfrontmod:item/gun/bullet/pass36",
+    "classfrontmod:item/gun/bullet/pass37",
+    "classfrontmod:item/gun/bullet/pass38",
+    "classfrontmod:item/gun/bullet/pass39",
+    "classfrontmod:item/gun/bullet/pass40",
+    "classfrontmod:item/gun/bullet/pass41",
+    "classfrontmod:item/gun/bullet/pass42",
+    "classfrontmod:item/gun/bullet/pass43",
+    "classfrontmod:item/gun/bullet/pass44",
+    "classfrontmod:item/gun/bullet/pass45",
+    "classfrontmod:item/gun/bullet/pass46",
+    "classfrontmod:item/gun/bullet/pass47",
+    "classfrontmod:item/gun/bullet/pass48",
+    "classfrontmod:item/gun/bullet/pass49",
+    "classfrontmod:item/gun/bullet/pass50",
+    "classfrontmod:item/gun/bullet/pass51",
+    "classfrontmod:item/gun/bullet/pass52",
+    "classfrontmod:item/gun/bullet/pass53",
+    "classfrontmod:item/gun/bullet/pass54",
+    "classfrontmod:item/gun/bullet/pass55",
+    "classfrontmod:item/gun/bullet/pass56",
+    "classfrontmod:item/gun/bullet/pass57",
+    "classfrontmod:item/gun/bullet/pass58",
+    "classfrontmod:item/gun/bullet/pass59",
+    "classfrontmod:item/gun/bullet/pass60",
+    "classfrontmod:item/gun/bullet/pass61",
+    "classfrontmod:item/gun/bullet/pass62",
+    "classfrontmod:item/gun/bullet/pass63",
+    "classfrontmod:item/gun/bullet/pass64",
+    "classfrontmod:item/gun/bullet/pass65",
+    "classfrontmod:item/gun/bullet/pass_at0",
+    "classfrontmod:item/gun/bullet/pass_at1",
+    "classfrontmod:item/gun/bullet/pass_at2",
+    "classfrontmod:item/gun/bullet/pass_at3",
+    "classfrontmod:item/gun/bullet/pass_at4"
+  ],
+  "attenuation_distance": 24
+},
+  "team_a.bot.go": {
+    "sounds": ["classfrontmod:bot/team_a/go"],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.grenade": {
+    "sounds": ["classfrontmod:bot/team_a/grenade"],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.hurt": {
+    "sounds": ["classfrontmod:bot/team_a/hurt"],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.reloading": {
+    "sounds": ["classfrontmod:bot/team_a/reloading"],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.spotted": {
+    "sounds": ["classfrontmod:bot/team_a/spotted"],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.taunt": {
+    "sounds": ["classfrontmod:bot/team_a/taunt"],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.intro": {
+    "sounds": ["classfrontmod:bot/team_a/intro"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.go": {
+    "sounds": ["classfrontmod:bot/team_b/go"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.grenade": {
+    "sounds": ["classfrontmod:bot/team_b/grenade"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.hurt": {
+    "sounds": ["classfrontmod:bot/team_b/hurt"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.reloading": {
+    "sounds": ["classfrontmod:bot/team_b/reloading"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.spotted": {
+    "sounds": ["classfrontmod:bot/team_b/spotted"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.taunt": {
+    "sounds": ["classfrontmod:bot/team_b/taunt"],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.intro": {
+    "sounds": ["classfrontmod:bot/team_b/intro"],
+    "attenuation_distance": 16
+  },
+  "team.shared.scream": {
+    "sounds": ["classfrontmod:bot/shared/scream"],
+    "attenuation_distance": 32
+  },
+  "team.shared.scream.explosion": {
+    "sounds": ["classfrontmod:bot/shared/scream_explosion"],
+    "attenuation_distance": 32
+  },
+  "team.shared.hurt": {
+    "sounds": ["classfrontmod:bot/shared/hurt"],
+    "attenuation_distance": 16
+  },
+  "team.shared.gasp": {
+    "sounds": ["classfrontmod:bot/shared/gasp"],
+    "attenuation_distance": 16
+  },
+  "team.shared.panic": {
+    "sounds": ["classfrontmod:bot/shared/panic"],
+    "attenuation_distance": 16
+  },
+  "team.shared.cough": {
+    "sounds": ["classfrontmod:bot/shared/cough"],
+    "attenuation_distance": 16
+  },
+  "team.shared.warcry": {
+    "sounds": ["classfrontmod:bot/shared/warcry"],
+    "attenuation_distance": 16
+  },
+  "team.shared.warcry.distant": {
+    "sounds": ["classfrontmod:bot/shared/warcry_distant"],
+    "attenuation_distance": 48
+  },
+  "team.shared.warcry.crowd": {
+    "sounds": ["classfrontmod:bot/shared/warcry_crowd"],
+    "attenuation_distance": 64
+  },
+  "team.shared.whistle": {
+    "sounds": ["classfrontmod:bot/shared/whistle"],
+    "attenuation_distance": 24
+  }
+}

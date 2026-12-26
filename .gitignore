@@ -30,3 +30,9 @@ Thumbs.db
 
 # Local configs
 local.properties
+
+# Reverse-engineering reference materials & decompiled sources (602MB, includes >100MB upstream jars)
+临时文件/
+
+# Local workspace agent data (not part of the mod source)
+.workbuddy/

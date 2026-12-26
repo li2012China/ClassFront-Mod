@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "bottom": "classfrontmod:block/switchroom_door_bottom",
+    "top": "classfrontmod:block/switchroom_door_top"
+  }
+}

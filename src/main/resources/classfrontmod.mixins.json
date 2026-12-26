@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.classfront.classfrontmod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+  ],
+  "client": [
+    "ChatComponentMixin",
+    "ChannelAccessor",
+    "CameraAccessor",
+    "ModelPartAccessor",
+    "HumanoidModelArmsAccessor",
+    "PlayerRendererCorpseMixin",
+    "LevelBlockChangeMixin",
+    "PlayerModelGunPoseMixin",
+    "PlayerModelSleevesAccessor"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

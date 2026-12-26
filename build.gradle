@@ -1,3 +1,6 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
 plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
@@ -6,6 +9,53 @@ version = '1.0.0'
 group = 'com.classfront.classfrontmod'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup("software.bernie.geckolib") }
+    }
+}
+
+// webrtc-java 的 plain jar + 本机平台 native jar，两者都要并进我们的 jar
+configurations {
+    webrtcBundle {
+        canBeResolved = true
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    // GeckoLib 4.x (NeoForge 1.21.1)：BlockFront 枪械的 geo 模型与动画依赖它。
+    // 用 jarJar 打进 jar（BlockFront 也是 jarjar 内嵌），玩家无需另外安装 GeckoLib。
+    implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.8.2'
+    jarJar 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.8.2'
+
+    // NetherLink（内置好友列表 + P2P 联机）依赖 webrtc-java。
+    // 注意：webrtc-java 不是 mod（没有 mods.toml），走 jarJar 内嵌不一定会被挂到 classpath 上，
+    // 而且 api jar 和 native jar 的 group:artifact 同名，两份一起 jarJar 会产生重复标识符 ——
+    // 这里直接把两个 jar 的内容并进我们的 jar（windows-x86_64 的 dll 落在 jar 根目录，
+    // 正好是 NativeLoader 用 getResourceAsStream 找的路径）。
+    compileOnly 'dev.onvoid.webrtc:webrtc-java:0.14.0'
+    webrtcBundle 'dev.onvoid.webrtc:webrtc-java:0.14.0'
+    webrtcBundle 'dev.onvoid.webrtc:webrtc-java:0.14.0:windows-x86_64'
+}
+
+tasks.named('jar').configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    configurations.webrtcBundle.resolve().each { jarFile ->
+        from(zipTree(jarFile)) {
+            exclude 'META-INF/MANIFEST.MF', 'META-INF/maven/**', 'module-info.class'
+        }
+    }
+}
+
+// 注：以前这里还内嵌了 Sound Physics Remastered（第三方声学模组）。
+// 本模组已自带 client/audio 下的声学物理（遮挡低通 + 空气吸收 + 环境混响），因此不再需要它；
+// 本地 jar 保留在 libs/ 下但没有构建引用（想恢复就在 dependencies 里加回 jarJar files(...)）。
 
 neoForge {
     version = project.property('neoforge_version')

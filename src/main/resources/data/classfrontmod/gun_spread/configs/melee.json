@@ -1,0 +1,9 @@
+{
+  "jumping": 0.0,
+  "walking": 0.0,
+  "walkingAiming": 0.0,
+  "idle": 0.0,
+  "idleAiming": 0.0,
+  "crawling": 0.0,
+  "crawlingAiming": 0.0
+}

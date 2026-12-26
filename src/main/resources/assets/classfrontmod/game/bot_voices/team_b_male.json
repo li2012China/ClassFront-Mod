@@ -1,0 +1,10 @@
+{
+  "key": "team_b_male",
+  "goSound": "classfrontmod:team_b.bot.go",
+  "grenadeSound": "classfrontmod:team_b.bot.grenade",
+  "hurtSound": "classfrontmod:team_b.bot.hurt",
+  "reloadingSound": "classfrontmod:team_b.bot.reloading",
+  "spottedSound": "classfrontmod:team_b.bot.spotted",
+  "tauntSound": "classfrontmod:team_b.bot.taunt",
+  "introSound": "classfrontmod:team_b.bot.intro"
+}

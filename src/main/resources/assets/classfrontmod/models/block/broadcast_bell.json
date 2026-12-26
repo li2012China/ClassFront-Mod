@@ -1,0 +1,220 @@
+{
+  "parent": "minecraft:block/block",
+  "texture_size": [
+    64,
+    64
+  ],
+  "textures": {
+    "particle": "classfrontmod:block/broadcast_bell",
+    "bell": "classfrontmod:block/broadcast_bell"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [
+        3.5,
+        2.0,
+        10.0
+      ],
+      "to": [
+        12.5,
+        12.5,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            6.75,
+            8.0
+          ],
+          "texture": "#bell"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            6.75,
+            8.0
+          ],
+          "texture": "#bell"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            0.0,
+            11.5,
+            8.0
+          ],
+          "texture": "#bell"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            0.0,
+            11.5,
+            8.0
+          ],
+          "texture": "#bell"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            8.25,
+            12.25,
+            12.75
+          ],
+          "texture": "#bell"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            8.25,
+            12.25,
+            12.75
+          ],
+          "texture": "#bell"
+        }
+      }
+    },
+    {
+      "name": "grille",
+      "from": [
+        5.0,
+        4.0,
+        9.4
+      ],
+      "to": [
+        11.0,
+        10.5,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            8.25,
+            4.5,
+            13.25
+          ],
+          "texture": "#bell"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            8.25,
+            4.5,
+            13.25
+          ],
+          "texture": "#bell"
+        },
+        "east": {
+          "uv": [
+            4.75,
+            8.25,
+            5.25,
+            13.25
+          ],
+          "texture": "#bell"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            8.25,
+            5.25,
+            13.25
+          ],
+          "texture": "#bell"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            13.5,
+            10.0,
+            14.0
+          ],
+          "texture": "#bell"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            13.5,
+            10.0,
+            14.0
+          ],
+          "texture": "#bell"
+        }
+      }
+    },
+    {
+      "name": "bracket",
+      "from": [
+        5.0,
+        6.5,
+        15.3
+      ],
+      "to": [
+        11.0,
+        8.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            13.5,
+            4.5,
+            14.5
+          ],
+          "texture": "#bell"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            13.5,
+            4.5,
+            14.5
+          ],
+          "texture": "#bell"
+        },
+        "east": {
+          "uv": [
+            4.75,
+            13.5,
+            5.25,
+            14.5
+          ],
+          "texture": "#bell"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            13.5,
+            5.25,
+            14.5
+          ],
+          "texture": "#bell"
+        },
+        "up": {
+          "uv": [
+            10.25,
+            13.5,
+            14.75,
+            14.0
+          ],
+          "texture": "#bell"
+        },
+        "down": {
+          "uv": [
+            10.25,
+            13.5,
+            14.75,
+            14.0
+          ],
+          "texture": "#bell"
+        }
+      }
+    }
+  ]
+}

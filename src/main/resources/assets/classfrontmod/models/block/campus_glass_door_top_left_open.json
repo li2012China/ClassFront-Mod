@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "classfrontmod:block/campus_glass_door_bottom",
+    "top": "classfrontmod:block/campus_glass_door_top"
+  }
+}
