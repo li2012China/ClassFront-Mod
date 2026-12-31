@@ -1,0 +1,202 @@
+{
+  "team_a.bot.go": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_go0",
+      "classfrontmod:bot/voice/us/bot_go1",
+      "classfrontmod:bot/voice/us/bot_go2",
+      "classfrontmod:bot/voice/us/bot_go3",
+      "classfrontmod:bot/voice/us/bot_go4",
+      "classfrontmod:bot/voice/us/bot_go5",
+      "classfrontmod:bot/voice/us/bot_go6",
+      "classfrontmod:bot/voice/us/bot_go7",
+      "classfrontmod:bot/voice/us/bot_go8",
+      "classfrontmod:bot/voice/us/bot_go9",
+      "classfrontmod:bot/voice/us/bot_go10",
+      "classfrontmod:bot/voice/us/bot_go11",
+      "classfrontmod:bot/voice/us/bot_go12"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.go": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_go0",
+      "classfrontmod:bot/voice/us/bot_go1",
+      "classfrontmod:bot/voice/us/bot_go2",
+      "classfrontmod:bot/voice/us/bot_go3",
+      "classfrontmod:bot/voice/us/bot_go4",
+      "classfrontmod:bot/voice/us/bot_go5",
+      "classfrontmod:bot/voice/us/bot_go6",
+      "classfrontmod:bot/voice/us/bot_go7",
+      "classfrontmod:bot/voice/us/bot_go8",
+      "classfrontmod:bot/voice/us/bot_go9",
+      "classfrontmod:bot/voice/us/bot_go10",
+      "classfrontmod:bot/voice/us/bot_go11",
+      "classfrontmod:bot/voice/us/bot_go12"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.grenade": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_grenade0",
+      "classfrontmod:bot/voice/us/bot_grenade1",
+      "classfrontmod:bot/voice/us/bot_grenade2",
+      "classfrontmod:bot/voice/us/bot_grenade3",
+      "classfrontmod:bot/voice/us/bot_grenade4",
+      "classfrontmod:bot/voice/us/bot_grenade5",
+      "classfrontmod:bot/voice/us/bot_grenade6",
+      "classfrontmod:bot/voice/us/bot_grenade7"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.grenade": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_grenade0",
+      "classfrontmod:bot/voice/us/bot_grenade1",
+      "classfrontmod:bot/voice/us/bot_grenade2",
+      "classfrontmod:bot/voice/us/bot_grenade3",
+      "classfrontmod:bot/voice/us/bot_grenade4",
+      "classfrontmod:bot/voice/us/bot_grenade5",
+      "classfrontmod:bot/voice/us/bot_grenade6",
+      "classfrontmod:bot/voice/us/bot_grenade7"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.hurt": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_hurt0",
+      "classfrontmod:bot/voice/us/bot_hurt1",
+      "classfrontmod:bot/voice/us/bot_hurt2",
+      "classfrontmod:bot/voice/us/bot_hurt3",
+      "classfrontmod:bot/voice/us/bot_hurt4",
+      "classfrontmod:bot/voice/us/bot_hurt5",
+      "classfrontmod:bot/voice/us/bot_hurt6"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.hurt": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_hurt0",
+      "classfrontmod:bot/voice/us/bot_hurt1",
+      "classfrontmod:bot/voice/us/bot_hurt2",
+      "classfrontmod:bot/voice/us/bot_hurt3",
+      "classfrontmod:bot/voice/us/bot_hurt4",
+      "classfrontmod:bot/voice/us/bot_hurt5",
+      "classfrontmod:bot/voice/us/bot_hurt6"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.intro": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_intro0",
+      "classfrontmod:bot/voice/us/bot_intro1",
+      "classfrontmod:bot/voice/us/bot_intro2",
+      "classfrontmod:bot/voice/us/bot_intro3"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.intro": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_intro0",
+      "classfrontmod:bot/voice/us/bot_intro1",
+      "classfrontmod:bot/voice/us/bot_intro2",
+      "classfrontmod:bot/voice/us/bot_intro3"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.reloading": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_reloading0",
+      "classfrontmod:bot/voice/us/bot_reloading1",
+      "classfrontmod:bot/voice/us/bot_reloading2",
+      "classfrontmod:bot/voice/us/bot_reloading3",
+      "classfrontmod:bot/voice/us/bot_reloading4",
+      "classfrontmod:bot/voice/us/bot_reloading5",
+      "classfrontmod:bot/voice/us/bot_reloading6"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.reloading": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_reloading0",
+      "classfrontmod:bot/voice/us/bot_reloading1",
+      "classfrontmod:bot/voice/us/bot_reloading2",
+      "classfrontmod:bot/voice/us/bot_reloading3",
+      "classfrontmod:bot/voice/us/bot_reloading4",
+      "classfrontmod:bot/voice/us/bot_reloading5",
+      "classfrontmod:bot/voice/us/bot_reloading6"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.spotted": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_spotted0",
+      "classfrontmod:bot/voice/us/bot_spotted1",
+      "classfrontmod:bot/voice/us/bot_spotted2",
+      "classfrontmod:bot/voice/us/bot_spotted3",
+      "classfrontmod:bot/voice/us/bot_spotted4",
+      "classfrontmod:bot/voice/us/bot_spotted5",
+      "classfrontmod:bot/voice/us/bot_spotted6",
+      "classfrontmod:bot/voice/us/bot_spotted7",
+      "classfrontmod:bot/voice/us/bot_spotted8"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.spotted": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_spotted0",
+      "classfrontmod:bot/voice/us/bot_spotted1",
+      "classfrontmod:bot/voice/us/bot_spotted2",
+      "classfrontmod:bot/voice/us/bot_spotted3",
+      "classfrontmod:bot/voice/us/bot_spotted4",
+      "classfrontmod:bot/voice/us/bot_spotted5",
+      "classfrontmod:bot/voice/us/bot_spotted6",
+      "classfrontmod:bot/voice/us/bot_spotted7",
+      "classfrontmod:bot/voice/us/bot_spotted8"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_a.bot.taunt": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_taunt0",
+      "classfrontmod:bot/voice/us/bot_taunt1",
+      "classfrontmod:bot/voice/us/bot_taunt2",
+      "classfrontmod:bot/voice/us/bot_taunt3",
+      "classfrontmod:bot/voice/us/bot_taunt4",
+      "classfrontmod:bot/voice/us/bot_taunt5",
+      "classfrontmod:bot/voice/us/bot_taunt6",
+      "classfrontmod:bot/voice/us/bot_taunt7",
+      "classfrontmod:bot/voice/us/bot_taunt8",
+      "classfrontmod:bot/voice/us/bot_taunt9"
+    ],
+    "attenuation_distance": 16
+  },
+  "team_b.bot.taunt": {
+    "replace": true,
+    "sounds": [
+      "classfrontmod:bot/voice/us/bot_taunt0",
+      "classfrontmod:bot/voice/us/bot_taunt1",
+      "classfrontmod:bot/voice/us/bot_taunt2",
+      "classfrontmod:bot/voice/us/bot_taunt3",
+      "classfrontmod:bot/voice/us/bot_taunt4",
+      "classfrontmod:bot/voice/us/bot_taunt5",
+      "classfrontmod:bot/voice/us/bot_taunt6",
+      "classfrontmod:bot/voice/us/bot_taunt7",
+      "classfrontmod:bot/voice/us/bot_taunt8",
+      "classfrontmod:bot/voice/us/bot_taunt9"
+    ],
+    "attenuation_distance": 16
+  }
+}

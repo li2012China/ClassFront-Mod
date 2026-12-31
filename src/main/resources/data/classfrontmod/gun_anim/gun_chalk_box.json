@@ -1,0 +1,9 @@
+{
+  "anims": [
+    "equip",
+    "fire",
+    "idle",
+    "reload"
+  ],
+  "dryFireAnimation": false
+}

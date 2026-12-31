@@ -74,6 +74,16 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
     private final Set<UUID> playedIntro = new HashSet<>();
     /** 进局前的游戏模式，对局结束时还原（不然玩家会被永久留在冒险模式）。 */
     private final Map<UUID, GameType> savedGameModes = new HashMap<>();
+    /** 死亡镜头锁定的本次重生点：镜头飞过去之后，真正的重生也用同一个点。 */
+    private final Map<UUID, RespawnPoint> lockedRespawns = new HashMap<>();
+    /** 准备阶段过场运镜的相机路径点（按顺序两两配对，每两个组成一段运镜）。 */
+    private final List<CinematicWaypoint> cinematicPoints = new ArrayList<>();
+    /** 地图名（过场主标题）；空串时退回存档世界名。 */
+    private String mapName = "";
+
+    /** 一次重生的落点（脚底世界坐标）与朝向。 */
+    public record RespawnPoint(Vec3 pos, float yaw) {
+    }
 
     @Nullable
     private MatchStage stage;
@@ -145,6 +155,33 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
         return ammoPoints;
     }
 
+    /** 过场运镜路径点（按添加顺序；两两配对成一段运镜）。 */
+    public List<CinematicWaypoint> getCinematicPoints() {
+        return cinematicPoints;
+    }
+
+    public String getMapName() {
+        return mapName;
+    }
+
+    public void setMapName(@Nullable String name) {
+        this.mapName = name == null ? "" : name.trim();
+    }
+
+    /** 过场主标题：优先用地图名，未设置时退回存档世界名。 */
+    public String mapNameOrDefault(@Nullable ServerLevel level) {
+        if (mapName != null && !mapName.isBlank()) {
+            return mapName;
+        }
+        if (level != null && level.getServer() != null) {
+            String n = level.getServer().getWorldData().getLevelName();
+            if (n != null && !n.isBlank()) {
+                return n;
+            }
+        }
+        return "MAP";
+    }
+
     public DominationPlayerManager players() {
         return players;
     }
@@ -204,6 +241,7 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
         botAlive.clear();
         lastHurtTick.clear();
         playedIntro.clear();
+        lockedRespawns.clear();
         for (MatchTeam t : players.teams()) {
             t.setStat(MatchStats.SCORE, 0);
         }
@@ -341,8 +379,52 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
 
     // ---------------------------------------------------------------- 玩家
 
+    /**
+     * 为即将死亡（彻底死亡）的玩家锁定本次重生点，供死亡镜头飞过去；死亡镜头抵达后
+     * 玩家重生时 {@link #sendToSpawn} 会直接复用这个点，避免镜头落点和真正重生点不一致。
+     *
+     * @param corpse 尸体（布娃娃）世界坐标：出生朝向会面向战场（尸体方向）
+     */
+    @Nullable
+    public RespawnPoint peekRespawn(ServerPlayer player, Vec3 corpse) {
+        MatchTeam team = players.getTeam(player.getUUID());
+        BlockPos pos = team == null ? null : team.randomSpawn(player.getRandom());
+        if (pos == null) {
+            pos = fallbackSpawn();
+        }
+        if (pos == null) {
+            return null;
+        }
+        Vec3 spawn = new Vec3(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        float yaw = 0.0F;
+        if (corpse != null) {
+            double dx = corpse.x - spawn.x;
+            double dz = corpse.z - spawn.z;
+            if (dx * dx + dz * dz > 1.0E-4) {
+                // MC yaw=0 面向 +Z；forward = (-sin yaw, cos yaw)
+                yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+            }
+        }
+        RespawnPoint point = new RespawnPoint(spawn, yaw);
+        lockedRespawns.put(player.getUUID(), point);
+        return point;
+    }
+
     /** 把玩家送回己方出生点（没有配置则回到地图兜底点）。 */
     public void sendToSpawn(ServerPlayer player) {
+        // 对局绑在主世界：从别的维度重生/进来时也要拉回主世界，否则会被丢在坐标相同但
+        // 完全是另一个地方的位置上（表现为「没重生在阵营重生点」）。
+        ServerLevel target = MatchManager.get().level();
+        if (target == null) {
+            target = player.serverLevel();
+        }
+        RespawnPoint locked = lockedRespawns.remove(player.getUUID());
+        if (locked != null) {
+            player.teleportTo(target, locked.pos().x, locked.pos().y, locked.pos().z,
+                    locked.yaw(), 0.0F);
+            player.fallDistance = 0.0F;
+            return;
+        }
         MatchTeam team = players.getTeam(player.getUUID());
         BlockPos pos = team == null ? null : team.randomSpawn(player.getRandom());
         if (pos == null) {
@@ -350,12 +432,6 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
         }
         if (pos == null) {
             return;
-        }
-        // 对局绑在主世界：从别的维度重生/进来时也要拉回主世界，否则会被丢在坐标相同但
-        // 完全是另一个地方的位置上（表现为「没重生在阵营重生点」）。
-        ServerLevel target = MatchManager.get().level();
-        if (target == null) {
-            target = player.serverLevel();
         }
         player.teleportTo(target, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
                 player.getYRot(), player.getXRot());
@@ -371,6 +447,8 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
      * 而不是赤手空拳出现在世界出生点。</p>
      */
     public void preparePlayer(ServerPlayer player) {
+        // 重生 / 中途加入 / 结束恢复：先把倒地与「彻底死亡豁免」状态清干净
+        DownedManager.get().resetPlayer(player);
         MatchTeam team = players.getTeam(player.getUUID());
         if (team == null) {
             team = players.ensureAssigned(player);
@@ -742,12 +820,39 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
         return null;
     }
 
+    /**
+     * 给某名玩家下发准备阶段过场运镜（路径点数量不足一对 / 不在热身阶段时什么都不做）。
+     * 客户端收到即开始运镜；战前动员语音由随后的 {@link #playIntro} 播放（与运镜同时开始）。
+     */
+    public void sendWarmupCinematic(ServerPlayer player) {
+        if (!inWarmup()) {
+            return;
+        }
+        int pairs = Math.min(cinematicPoints.size() / 2, 64);
+        if (pairs <= 0) {
+            return;
+        }
+        List<CinematicWaypoint> waypoints = List.copyOf(cinematicPoints.subList(0, pairs * 2));
+        ServerLevel level = MatchManager.get().level();
+        MatchNetwork.sendTo(player, new ClientboundWarmupCinematicPacket(mapNameOrDefault(level), waypoints));
+    }
+
+    /** 热身结束 / 中止：通知客户端立刻收起过场运镜（空路径点列表 = 收场）。 */
+    public void stopWarmupCinematic(ServerLevel level) {
+        ClientboundWarmupCinematicPacket stop = new ClientboundWarmupCinematicPacket("", List.of());
+        for (ServerPlayer player : level.players()) {
+            MatchNetwork.sendTo(player, stop);
+        }
+    }
+
     /** 每位玩家只播一次热身音乐 + 开局介绍。 */
     public void playIntro(ServerPlayer player) {
         if (!playedIntro.add(player.getUUID())) {
             return;
         }
         playTrackToPlayer(player, MatchSounds.MUSIC_WARMUP.get());
+        // 战前动员语音 + 中下方字幕（音频/字幕来自每存档语音设置）
+        VoiceSettingsManager.get().playRally(player);
         // 兵种屏不再每次重生都弹，这里给一次「按 M 换兵种」的提示就够了
         player.sendSystemMessage(Component.translatable("classfrontmod.class.hint"));
     }
@@ -815,6 +920,7 @@ public final class DominationGameMode implements BotObjectives, ClassSystem, Tea
         stage = null;
         botAlive.clear();
         lastHurtTick.clear();
+        lockedRespawns.clear();
     }
 
     // ---------------------------------------------------------------- AI（BotObjectives）

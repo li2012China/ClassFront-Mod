@@ -61,10 +61,16 @@ public final class ModGunPackets {
                 // 曳光（子弹飞行轨迹）→ 客户端画发光折线 + 呼啸判定
                 .playToClient(ClientboundTracerPacket.TYPE, ClientboundTracerPacket.STREAM_CODEC,
                         (packet, ctx) -> ctx.enqueueWork(() ->
-                                BulletTracerManager.onTracers(packet.tracers())))
+                                BulletTracerManager.onTracers(packet.shooter(), packet.tracers())))
                 // 受击方向提示 → 受害者客户端画方向箭头
                 .playToClient(ClientboundDamagePacket.TYPE, ClientboundDamagePacket.STREAM_CODEC,
                         (packet, ctx) -> ctx.enqueueWork(() ->
-                                DamageDirectionHud.onDamage(packet.relYaw(), packet.pitch())));
+                                DamageDirectionHud.onDamage(packet.relYaw(), packet.pitch())))
+                // 血渍量（服务端权威）→ 客户端活体模型 / Sable 布娃娃叠层
+                .playToClient(com.classfront.classfrontmod.blood.ClientboundBloodPacket.TYPE,
+                        com.classfront.classfrontmod.blood.ClientboundBloodPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.blood.ClientBlood.onPacket(
+                                        packet.entityId(), packet.profileId(), packet.blood())));
     }
 }

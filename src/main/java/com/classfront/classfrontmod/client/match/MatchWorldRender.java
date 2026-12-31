@@ -129,6 +129,10 @@ public final class MatchWorldRender {
             buffers.endBatch(RenderType.lines());
         }
 
+        // 倒地玩家名称标签（Sable 布娃娃隐藏了玩家实体，原版名牌事件不会再触发）
+        DownedNameplateRenderer.render(event, pose, buffers,
+                event.getPartialTick().getGameTimeDeltaPartialTick(false));
+
         buffers.endBatch();
         pose.popPose();
     }

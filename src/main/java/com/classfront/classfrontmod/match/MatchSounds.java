@@ -40,6 +40,14 @@ public final class MatchSounds {
     public static final Supplier<SoundEvent> MUSIC_SUSPENSE_THREE = register("music.suspense.three");
     public static final Supplier<SoundEvent> MUSIC_CONCLUDE = register("music.conclude");
 
+    // ---- 战前动员语音（准备阶段开局播一条，中下方同步字幕）----
+    public static final Supplier<SoundEvent> RALLY_STUDENT1 = register("voice.rally.student1");
+    public static final Supplier<SoundEvent> RALLY_STUDENT2B = register("voice.rally.student2b");
+    public static final Supplier<SoundEvent> RALLY_STUDENT2 = register("voice.rally.student2");
+    public static final Supplier<SoundEvent> RALLY_UNION1 = register("voice.rally.union1");
+    public static final Supplier<SoundEvent> RALLY_LEADER1 = register("voice.rally.leader1");
+    public static final Supplier<SoundEvent> RALLY_CANTEEN1 = register("voice.rally.canteen1");
+
     private MatchSounds() {
     }
 

@@ -16,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * 征服模式地图编辑命令：{@code /classfront dom ...}。
@@ -38,11 +39,21 @@ public final class DominationCommand {
                         .then(cpoint())
                         .then(apoint())
                         .then(spawn())
+                        .then(camera())
+                        .then(mapname())
                         .then(Commands.literal("start").executes(ctx -> start(ctx.getSource())))
                         .then(Commands.literal("stop").executes(ctx -> stop(ctx.getSource())))
                         .then(Commands.literal("save").executes(ctx -> save(ctx.getSource())))
                         .then(Commands.literal("load").executes(ctx -> load(ctx.getSource())))
-                        .then(Commands.literal("info").executes(ctx -> info(ctx.getSource())))));
+                        .then(Commands.literal("info").executes(ctx -> info(ctx.getSource()))))
+                // 语音设置界面只能通过指令打开，且要求 OP 等级大于 2（等级 3 及以上）
+                .then(Commands.literal("voice")
+                        .requires(source -> source.hasPermission(3))
+                        .executes(ctx -> openVoice(ctx.getSource())))
+                // 阵营名称 / 颜色设置界面（同样要求 OP 等级大于 2）
+                .then(Commands.literal("teams")
+                        .requires(source -> source.hasPermission(3))
+                        .executes(ctx -> openTeams(ctx.getSource()))));
     }
 
     // ---------------------------------------------------------------- cpoint
@@ -214,6 +225,111 @@ public final class DominationCommand {
         return n;
     }
 
+    // ---------------------------------------------------------------- camera（过场运镜路径点）
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> camera() {
+        return Commands.literal("camera")
+                .then(Commands.literal("add").executes(ctx -> addCameraPoint(ctx.getSource())))
+                .then(Commands.literal("remove").executes(ctx -> removeCameraPoint(ctx.getSource())))
+                .then(Commands.literal("clear").executes(ctx -> clearCameraPoints(ctx.getSource())))
+                .then(Commands.literal("list").executes(ctx -> listCameraPoints(ctx.getSource())));
+    }
+
+    /**
+     * 在玩家当前眼睛位置 + 视角朝向添加一个过场运镜路径点。
+     * 路径点两两配对成一段运镜；添加后数量为奇数时提醒用户还需要再添加下一个。
+     */
+    private static int addCameraPoint(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            return fail(source, "classfrontmod.match.command.need_player");
+        }
+        MatchManager manager = MatchManager.get();
+        Vec3 eye = player.getEyePosition();
+        List<CinematicWaypoint> points = manager.mode().getCinematicPoints();
+        points.add(new CinematicWaypoint(eye.x, eye.y, eye.z, player.getYRot(), player.getXRot()));
+        int n = points.size();
+        manager.markDirty();
+        manager.saveMap();
+        if (n % 2 == 1) {
+            source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.camera.add.odd", n), true);
+        } else {
+            int pairs = n / 2;
+            source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.camera.add.even", n, pairs), true);
+        }
+        return n;
+    }
+
+    private static int removeCameraPoint(CommandSourceStack source) {
+        List<CinematicWaypoint> points = MatchManager.get().mode().getCinematicPoints();
+        if (points.isEmpty()) {
+            return fail(source, "classfrontmod.match.command.camera.none");
+        }
+        points.remove(points.size() - 1);
+        int n = points.size();
+        MatchManager manager = MatchManager.get();
+        manager.markDirty();
+        manager.saveMap();
+        source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.camera.remove", n), true);
+        if (n % 2 == 1) {
+            source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.camera.add.odd", n), false);
+        }
+        return n;
+    }
+
+    private static int clearCameraPoints(CommandSourceStack source) {
+        List<CinematicWaypoint> points = MatchManager.get().mode().getCinematicPoints();
+        int n = points.size();
+        points.clear();
+        MatchManager manager = MatchManager.get();
+        manager.markDirty();
+        manager.saveMap();
+        source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.camera.clear", n), true);
+        return n;
+    }
+
+    private static int listCameraPoints(CommandSourceStack source) {
+        List<CinematicWaypoint> points = MatchManager.get().mode().getCinematicPoints();
+        if (points.isEmpty()) {
+            return fail(source, "classfrontmod.match.command.camera.none");
+        }
+        for (int i = 0; i < points.size(); i++) {
+            CinematicWaypoint w = points.get(i);
+            int idx = i + 1;
+            source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
+                    "  #%d  %.1f %.1f %.1f  (yaw %.1f pitch %.1f)", idx, w.x(), w.y(), w.z(), w.yaw(), w.pitch())), false);
+        }
+        if (points.size() % 2 == 1) {
+            source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.camera.add.odd", points.size()), false);
+        }
+        return points.size();
+    }
+
+    // ---------------------------------------------------------------- mapname（过场主标题）
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> mapname() {
+        return Commands.literal("mapname")
+                .then(Commands.argument("name", StringArgumentType.greedyString())
+                        .executes(ctx -> setMapName(ctx.getSource(), StringArgumentType.getString(ctx, "name"))));
+    }
+
+    private static int setMapName(CommandSourceStack source, String rawName) {
+        String name = rawName == null ? "" : rawName.trim();
+        if (name.length() > 48) {
+            name = name.substring(0, 48);
+        }
+        if (name.isEmpty()) {
+            return fail(source, "classfrontmod.match.command.mapname.empty");
+        }
+        MatchManager manager = MatchManager.get();
+        manager.mode().setMapName(name);
+        manager.markDirty();
+        manager.saveMap();
+        String finalName = name;
+        source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.mapname.set", finalName), true);
+        return 1;
+    }
+
     // ---------------------------------------------------------------- 对局控制
 
     private static int start(CommandSourceStack source) {
@@ -268,6 +384,28 @@ public final class DominationCommand {
                 manager.mode().getAmmoPoints().size(),
                 manager.mode().getScoreLimit(),
                 manager.isRunning() ? manager.mode().stageId() : MatchStage.ID_NONE), false);
+        return 1;
+    }
+
+    // ---------------------------------------------------------------- 语音设置
+
+    private static int openVoice(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            return fail(source, "classfrontmod.match.command.need_player");
+        }
+        com.classfront.classfrontmod.match.ClientboundOpenVoiceScreenPacket.open(player);
+        source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.voice.open"), false);
+        return 1;
+    }
+
+    private static int openTeams(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            return fail(source, "classfrontmod.match.command.need_player");
+        }
+        ClientboundOpenTeamScreenPacket.open(player);
+        source.sendSuccess(() -> Component.translatable("classfrontmod.match.command.teams.open"), false);
         return 1;
     }
 

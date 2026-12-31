@@ -34,6 +34,7 @@ public final class GunConfigs {
             event.addListener(DAMAGE_LISTENER);
             event.addListener(SPREAD_LISTENER);
             event.addListener(PATTERN_LISTENER);
+            event.addListener(GunAnimConfigs.LISTENER);
         }
     }
 

@@ -9,9 +9,15 @@ import com.classfront.classfrontmod.item.ModGuns;
 import com.classfront.classfrontmod.friends.NetherLinkBridge;
 import com.classfront.classfrontmod.item.ModItems;
 import com.classfront.classfrontmod.sound.ModSounds;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -43,5 +49,28 @@ public class ClassFrontMod {
         // 内置 NetherLink：好友列表 + WebRTC P2P 联机（服务器生命周期与命令走同时总线）
         NetherLinkBridge.init();
         NeoForge.EVENT_BUS.register(new NetherLinkBridge());
+
+        // 资源包列表里的两套可选阵营语音（GB / US），默认不启用，装哪个用哪个
+        modEventBus.addListener(this::onAddPackFinders);
+    }
+
+    private void onAddPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.CLIENT_RESOURCES) {
+            return;
+        }
+        event.addPackFinders(
+                ResourceLocation.fromNamespaceAndPath(MODID, "packs/voice_gb"),
+                PackType.CLIENT_RESOURCES,
+                Component.literal("ClassFront 英阵营语音"),
+                PackSource.BUILT_IN,
+                false,
+                Pack.Position.TOP);
+        event.addPackFinders(
+                ResourceLocation.fromNamespaceAndPath(MODID, "packs/voice_us"),
+                PackType.CLIENT_RESOURCES,
+                Component.literal("ClassFront 美阵营语音"),
+                PackSource.BUILT_IN,
+                false,
+                Pack.Position.TOP);
     }
 }

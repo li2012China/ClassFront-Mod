@@ -41,6 +41,10 @@ public final class MatchKeyBindings {
     public static final KeyMapping CALLOUT_WHEEL =
             new KeyMapping("key.classfrontmod.callout", GLFW.GLFW_KEY_V, "key.classfrontmod.category");
 
+    /** 长按救援附近倒地队友，默认 F（原版 F 是交换副手，对局里副手已被锁死；本键只读 isDown，不冲突）。 */
+    public static final KeyMapping REVIVE =
+            new KeyMapping("key.classfrontmod.revive", GLFW.GLFW_KEY_F, "key.classfrontmod.category");
+
     private MatchKeyBindings() {
     }
 
@@ -49,6 +53,7 @@ public final class MatchKeyBindings {
         event.register(CLASS_SELECT);
         event.register(TOGGLE_BOT_VOICE);
         event.register(CALLOUT_WHEEL);
+        event.register(REVIVE);
     }
 
     /**

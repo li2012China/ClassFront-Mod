@@ -1,0 +1,16 @@
+{
+  "anims": [
+    "equip",
+    "fire",
+    "idle",
+    "idle_empty",
+    "reload",
+    "reload_empty"
+  ],
+  "dryFireAnimation": false,
+  "reload": {
+    "type": "simple",
+    "time": 2.0,
+    "emptyTime": 3.25
+  }
+}

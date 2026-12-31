@@ -98,7 +98,9 @@ public class BotHealAllyGoal extends BotGoalBase {
     private LivingEntity findWounded() {
         List<LivingEntity> nearby = bot.level().getEntitiesOfClass(LivingEntity.class,
                 bot.getBoundingBox().inflate(SEARCH_RADIUS, SEARCH_RADIUS, SEARCH_RADIUS),
-                e -> e != bot && e.isAlive() && e.getHealth() < e.getMaxHealth() && bot.isAlly(e));
+                e -> e != bot && e.isAlive() && e.getHealth() < e.getMaxHealth() && bot.isAlly(e)
+                        && !(e instanceof net.minecraft.server.level.ServerPlayer sp
+                            && com.classfront.classfrontmod.match.DownedManager.get().isDowned(sp)));
         LivingEntity best = null;
         double bestDist = Double.MAX_VALUE;
         for (LivingEntity candidate : nearby) {

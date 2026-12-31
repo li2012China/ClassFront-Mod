@@ -54,6 +54,18 @@ public final class ClientHealthTracker {
             clearCaches();
             return;
         }
+        // 阵亡 / 死亡镜头期间清空受击红晕：否则死亡时累积的 damageFlash 要衰减 8 秒，
+        // 整个转场镜头都会蒙上一层全屏红色。
+        if (player.isDeadOrDying()
+                || com.classfront.classfrontmod.client.match.DeathCinematic.active()) {
+            damageFlash = 0.0F;
+            prevDamageFlash = 0.0F;
+            hitFlash = 0.0F;
+            prevHitFlash = 0.0F;
+            previousHealth = 0.0F;
+            currentHealth = 0.0F;
+            return;
+        }
 
         prevDamageFlash = damageFlash;
         // ★ 血量下降 = 受伤：按差值累积伤害闪烁

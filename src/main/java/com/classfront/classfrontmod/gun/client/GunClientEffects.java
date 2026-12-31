@@ -16,7 +16,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import com.classfront.classfrontmod.particle.ModParticleTypes;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
@@ -65,10 +64,7 @@ public final class GunClientEffects {
             results.add(sim.simulatePellet(eye, d, gun.getMaxDistance(), gun.getPenetrationLimit()));
         }
 
-        // 立即本地表现：枪口火焰 + 后坐力 + 枪声
-        Vec3 muzzle = eye.add(player.getViewVector(1f).scale(1.0));
-        // muzzle_flash：寿命 1 tick（≈0.05s），原版 FLAME 要烧 0.6~2.2 秒太久了
-        level.addParticle(ModParticleTypes.MUZZLE_FLASH.get(), muzzle.x, muzzle.y, muzzle.z, 0, 0, 0);
+        // 立即本地表现：后坐力 + 枪声（枪口火焰改由 GunItemRenderer 画在枪械模型的 muzzleflash 骨骼上）
         // 后坐力改为渐进施加 + 停火回落（GunRecoil），不再一帧硬跳 1.5°
         GunRecoil.onFire(gun, clientTick);
         playFireSounds(player, level, gun, clientTick);
@@ -213,11 +209,18 @@ public final class GunClientEffects {
         if (!(stack.getItem() instanceof GunItem gun)) {
             return;
         }
+        int ammoBefore = gun.getAmmo(stack);
         gun.setAmmo(stack, ammo);
         gun.setReserve(stack, reserve);
-        // 换弹时间戳用客户端自己的 gameTime 换算，避免客户端/服务端时间轴差异
+        // 换弹时间戳用客户端自己的 gameTime 换算，避免客户端/服务端时间轴差异。
+        // 同时重建 reloadStart/reloadTotal：动画序列以 reloadStart 为锚点、HUD 进度条按 reloadTotal 算。
         long now = mc.level == null ? 0 : mc.level.getGameTime();
-        gun.setReloadFinish(stack, reloadRemaining > 0 ? now + reloadRemaining : 0L);
+        if (reloadRemaining > 0) {
+            int total = Math.max(gun.reloadDurationTicks(stack, ammoBefore), reloadRemaining);
+            gun.setReloadTiming(stack, now, now + reloadRemaining, total);
+        } else {
+            gun.setReloadTiming(stack, 0L, 0L, 0);
+        }
     }
 
     /**

@@ -92,6 +92,24 @@ public final class DominationMapData {
         }
         root.add("spawns", spawns);
 
+        // 地图名（过场主标题；未设置时不写，读档后回退到存档世界名）
+        if (mode.getMapName() != null && !mode.getMapName().isBlank()) {
+            root.addProperty("mapName", mode.getMapName());
+        }
+
+        // 准备阶段过场运镜路径点（两两配对成一段运镜）
+        JsonArray camera = new JsonArray();
+        for (CinematicWaypoint w : mode.getCinematicPoints()) {
+            JsonObject o = new JsonObject();
+            o.addProperty("x", w.x());
+            o.addProperty("y", w.y());
+            o.addProperty("z", w.z());
+            o.addProperty("yaw", w.yaw());
+            o.addProperty("pitch", w.pitch());
+            camera.add(o);
+        }
+        root.add("cinematicPoints", camera);
+
         try {
             Files.createDirectories(path(level).getParent());
             try (Writer writer = Files.newBufferedWriter(path(level), StandardCharsets.UTF_8)) {
@@ -119,6 +137,8 @@ public final class DominationMapData {
         //   再被 ServerStoppingEvent 的 saveMap() 写进新存档 —— 表现为「不同存档数据混在一起」。
         mode.getCapturePoints().clear();
         mode.getAmmoPoints().clear();
+        mode.getCinematicPoints().clear();
+        mode.setMapName("");
         mode.players().teams().forEach(MatchTeam::clearSpawns);
 
         if (!Files.isRegularFile(file)) {
@@ -178,6 +198,22 @@ public final class DominationMapData {
                     }
                 }
             }
+            if (root.has("mapName") && root.get("mapName").isJsonPrimitive()) {
+                mode.setMapName(root.get("mapName").getAsString());
+            }
+
+            if (root.has("cinematicPoints") && root.get("cinematicPoints").isJsonArray()) {
+                for (JsonElement el : root.getAsJsonArray("cinematicPoints")) {
+                    if (!el.isJsonObject()) {
+                        continue;
+                    }
+                    JsonObject o = el.getAsJsonObject();
+                    mode.getCinematicPoints().add(new CinematicWaypoint(
+                            num(o, "x", 0.0), num(o, "y", 64.0), num(o, "z", 0.0),
+                            (float) num(o, "yaw", 0.0), (float) num(o, "pitch", 0.0)));
+                }
+            }
+
             ClassFrontMod.LOGGER.info("[match] 已载入征服模式地图：{} 个占领点 / {} 个弹药点",
                     mode.getCapturePoints().size(), mode.getAmmoPoints().size());
             return true;

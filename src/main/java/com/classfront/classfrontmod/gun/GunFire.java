@@ -13,7 +13,6 @@ import com.classfront.classfrontmod.gun.network.TracerSync;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import com.classfront.classfrontmod.gun.sound.GunSounds;
 import com.classfront.classfrontmod.gun.verify.GunDamageTypes;
-import com.classfront.classfrontmod.particle.ModParticleTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
@@ -167,15 +166,12 @@ public final class GunFire {
                     Holder.direct(pre), SoundSource.PLAYERS, 0.7f, 1.0f, level.getRandom().nextLong());
         }
 
-        // 枪口烟火（仅服务端：发给附近玩家的粒子）
+        // 枪口硝烟（仅服务端：发给附近玩家的粒子）；火光由 GunItemRenderer 画在枪口骨骼上
         if (level instanceof ServerLevel sl) {
             Vec3 look = shooter.getLookAngle();
             Vec3 muzzle = at.add(look.scale(0.6));
             sl.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z,
                     3, 0.05D, 0.05D, 0.05D, 0.02D);
-            // muzzle_flash：寿命 1 tick（≈0.05s），原版 FLAME 太久
-            sl.sendParticles(ModParticleTypes.MUZZLE_FLASH.get(), muzzle.x, muzzle.y, muzzle.z,
-                    1, 0.02D, 0.02D, 0.02D, 0.01D);
         }
     }
 }

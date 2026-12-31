@@ -1,0 +1,1476 @@
+{
+  "block.amethyst_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.amethyst_cluster.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.ancient_debris.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.anvil.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.basalt.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.bone_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.calcite.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.candle.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.chain.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.cobweb.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.copper.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.copper_bulb.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.copper_grate.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.coral_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.decorated_pot.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.deepslate.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.deepslate_bricks.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.deepslate_tiles.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.dripstone_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.froglight.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.frogspawn.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.gilded_blackstone.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.glass.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.heavy_core.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.honey_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.lantern.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.lodestone.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.metal.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.mud.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.mud_bricks.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.nether_bricks.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.nether_gold_ore.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.nether_ore.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.netherite_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.netherrack.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.packed_mud.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.pointed_dripstone.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.polished_deepslate.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.polished_tuff.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.sculk.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.sculk_catalyst.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.sculk_sensor.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.sculk_shrieker.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.sculk_vein.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.shroomlight.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.slime_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.sponge.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.stone.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.trial_spawner.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.tuff.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.tuff_bricks.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.vault.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.wart_block.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.wet_sponge.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.wool.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.armadillo.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.bogged.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.camel.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.chicken.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.cow.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.drowned.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.endermite.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.frog.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.goat.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.hoglin.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.horse.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.husk.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.iron_golem.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.llama.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.panda.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.parrot.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.pig.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.piglin.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.piglin_brute.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.polar_bear.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.ravager.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.sheep.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.silverfish.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.skeleton.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.sniffer.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.spider.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.stray.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.strider.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.warden.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.wither_skeleton.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.wolf.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.zoglin.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.zombie.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "entity.zombie_villager.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/stone1",
+      "minecraft:step/stone2",
+      "minecraft:step/stone3",
+      "minecraft:step/stone4",
+      "minecraft:step/stone5",
+      "minecraft:step/stone6"
+    ]
+  },
+  "block.azalea.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.azalea_leaves.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.big_dripleaf.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.cave_vines.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.cherry_leaves.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.flowering_azalea.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.fungus.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.grass.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.hanging_roots.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.mangrove_roots.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.moss.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.moss_carpet.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.muddy_mangrove_roots.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.nether_sprouts.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.nylium.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.pink_petals.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.rooted_dirt.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.roots.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.small_dripleaf.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.spore_blossom.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.stem.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.vine.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.weeping_vines.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.wet_grass.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/grass1",
+      "minecraft:step/grass2",
+      "minecraft:step/grass3",
+      "minecraft:step/grass4",
+      "minecraft:step/grass5",
+      "minecraft:step/grass6"
+    ]
+  },
+  "block.bamboo.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.bamboo_wood.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.bamboo_wood_hanging_sign.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.cherry_sapling.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.cherry_wood.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.cherry_wood_hanging_sign.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.chiseled_bookshelf.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.hanging_sign.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.ladder.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.nether_wood.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.nether_wood_hanging_sign.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.scaffolding.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.wood.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/wood1",
+      "minecraft:step/wood2",
+      "minecraft:step/wood3",
+      "minecraft:step/wood4",
+      "minecraft:step/wood5",
+      "minecraft:step/wood6"
+    ]
+  },
+  "block.gravel.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/gravel1",
+      "minecraft:step/gravel2",
+      "minecraft:step/gravel3",
+      "minecraft:step/gravel4",
+      "minecraft:step/gravel5",
+      "minecraft:step/gravel6"
+    ]
+  },
+  "block.suspicious_gravel.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/gravel1",
+      "minecraft:step/gravel2",
+      "minecraft:step/gravel3",
+      "minecraft:step/gravel4",
+      "minecraft:step/gravel5",
+      "minecraft:step/gravel6"
+    ]
+  },
+  "block.powder_snow.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/snow1",
+      "minecraft:step/snow2",
+      "minecraft:step/snow3",
+      "minecraft:step/snow4",
+      "minecraft:step/snow5",
+      "minecraft:step/snow6"
+    ]
+  },
+  "block.snow.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/snow1",
+      "minecraft:step/snow2",
+      "minecraft:step/snow3",
+      "minecraft:step/snow4",
+      "minecraft:step/snow5",
+      "minecraft:step/snow6"
+    ]
+  },
+  "block.sand.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/sand1",
+      "minecraft:step/sand2",
+      "minecraft:step/sand3",
+      "minecraft:step/sand4",
+      "minecraft:step/sand5",
+      "minecraft:step/sand6"
+    ]
+  },
+  "block.soul_sand.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/sand1",
+      "minecraft:step/sand2",
+      "minecraft:step/sand3",
+      "minecraft:step/sand4",
+      "minecraft:step/sand5",
+      "minecraft:step/sand6"
+    ]
+  },
+  "block.soul_soil.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/sand1",
+      "minecraft:step/sand2",
+      "minecraft:step/sand3",
+      "minecraft:step/sand4",
+      "minecraft:step/sand5",
+      "minecraft:step/sand6"
+    ]
+  },
+  "block.suspicious_sand.step": {
+    "replace": true,
+    "sounds": [
+      "minecraft:step/sand1",
+      "minecraft:step/sand2",
+      "minecraft:step/sand3",
+      "minecraft:step/sand4",
+      "minecraft:step/sand5",
+      "minecraft:step/sand6"
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 package com.classfront.classfrontmod.gun.item;
 
 import com.classfront.classfrontmod.ClassFrontMod;
+import com.classfront.classfrontmod.gun.config.GunAnimConfig;
+import com.classfront.classfrontmod.gun.config.GunAnimConfigs;
 import com.classfront.classfrontmod.gun.config.GunConfigs;
 import com.classfront.classfrontmod.gun.config.SpreadConfig;
 import com.classfront.classfrontmod.gun.network.GunAmmoSync;
@@ -32,6 +34,10 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 枪械物品（BlockFront 风格：GeckoLib 模型 + 动画）。
@@ -70,8 +76,8 @@ public class GunItem extends Item implements GeoItem {
     private final float recoilYawDeg;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    /** 客户端侧：动画控制器已处理过的那一次开火（gameTime），用于强制重启连发动画。 */
-    private long animFireSeen = Long.MIN_VALUE;
+    /** 客户端侧：按 GeckoLib 动画实例 id 分桶的「已处理过的开火 gameTime」，用于强制重启连发动画。 */
+    private final Map<Long, Long> animFireSeenById = new HashMap<>();
 
     private GunItem(Builder b) {
         super(b.properties.stacksTo(1));
@@ -170,6 +176,8 @@ public class GunItem extends Item implements GeoItem {
     private static final String K_AMMO = "ammo";
     private static final String K_RESERVE = "reserve";
     private static final String K_RELOAD = "reload";
+    private static final String K_RELOAD_START = "reloadStart";
+    private static final String K_RELOAD_TOTAL = "reloadTotal";
     private static final String K_WET = "wet";
     private static final String K_FIRE = "lastFire";
 
@@ -223,6 +231,57 @@ public class GunItem extends Item implements GeoItem {
         });
     }
 
+    /** 本次换弹开始时的 gameTime（换弹动画序列的锚点，0 表示无）。 */
+    public long getReloadStart(ItemStack s) {
+        CustomData d = s.get(DataComponents.CUSTOM_DATA);
+        return d == null ? 0L : d.getUnsafe().getLong(K_RELOAD_START);
+    }
+
+    /** 本次换弹总时长（tick），HUD 进度条用；未处于换弹时为 0。 */
+    public int getReloadTotal(ItemStack s) {
+        CustomData d = s.get(DataComponents.CUSTOM_DATA);
+        if (d == null) {
+            return reloadTicks;
+        }
+        CompoundTag t = d.getUnsafe();
+        int total = t.contains(K_RELOAD_TOTAL) ? t.getInt(K_RELOAD_TOTAL) : 0;
+        return total > 0 ? total : reloadTicks;
+    }
+
+    public void setReloadTiming(ItemStack s, long start, long finish, int total) {
+        s.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
+            CompoundTag tag = data.getUnsafe().copy();
+            tag.putLong(K_RELOAD_START, start);
+            tag.putLong(K_RELOAD, finish);
+            tag.putInt(K_RELOAD_TOTAL, finish > 0 ? total : 0);
+            return CustomData.of(tag);
+        });
+    }
+
+    /**
+     * 按 BlockFront 的换弹配置计算本次换弹时长（tick）：
+     * simple → {@code time}（空仓用 {@code emptyTime}）；dynamic → {@code start + 次数 × perRound + end}。
+     * 没有配置时回退到 {@link #reloadTicks}。
+     */
+    public int reloadDurationTicks(ItemStack s, int ammoBefore) {
+        GunAnimConfig cfg = GunAnimConfigs.get(gunId);
+        if (cfg == null || cfg.reload() == null) {
+            return reloadTicks;
+        }
+        GunAnimConfig.Reload r = cfg.reload();
+        float secs;
+        if (r.isDynamic()) {
+            int need = Math.max(1, Math.min(magSize - ammoBefore, Math.max(1, getReserve(s))));
+            int perInsert = Math.max(1, r.roundsPerInsert());
+            int steps = (need + perInsert - 1) / perInsert;
+            secs = r.start() + steps * r.perRound() + r.end();
+        } else {
+            boolean useEmpty = ammoBefore <= 0 && r.emptyTime().isPresent();
+            secs = useEmpty ? r.emptyTime().get() : r.time();
+        }
+        return secs <= 0.0F ? reloadTicks : Math.max(5, Math.round(secs * 20.0F));
+    }
+
     public float getWetness(ItemStack s) {
         CustomData d = s.get(DataComponents.CUSTOM_DATA);
         return d == null ? 0f : d.getUnsafe().getFloat(K_WET);
@@ -265,28 +324,126 @@ public class GunItem extends Item implements GeoItem {
     private PlayState animPredicate(AnimationState<GunItem> state) {
         ItemStack stack = state.getData(DataTickets.ITEMSTACK);
         String base = "animation." + gunId + ".";
+        GunAnimConfig cfg = GunAnimConfigs.get(gunId);
         Minecraft mc = Minecraft.getInstance();
         long now = mc.level == null ? 0 : mc.level.getGameTime();
 
-        RawAnimation raw;
         if (stack != null && getReloadFinish(stack) > 0) {
-            // 换弹：播一次 reload，播完保持末帧，换弹结束自动回 idle
-            raw = RawAnimation.begin().thenPlay(base + "reload");
-        } else if (stack != null && now - getLastFire(stack) <= FIRE_STATE_TICKS) {
-            // 开火：fire 播完后接 idle 循环
-            raw = RawAnimation.begin().thenPlay(base + "fire").thenLoop(base + "idle");
+            // 换弹：按动画文件里实际存在的变体拼完整序列
+            // （simple: reload/reload_empty；dynamic: reload_start + N×reload/reload_N + reload_stop），
+            // 播完保持 idle 末帧，等换弹时间到再切回 idle 循环。
+            //
+            // 是否「已经是这条序列」直接问 AnimationState（比较 RawAnimation 内容），
+            // 不用 Item 单例上的缓存字段：同一把枪的多个 stack（玩家 / AI / HUD 图标）以及
+            // 不同渲染通道会轮流进这里，共享字段会被互相清掉，导致换弹动画每帧从头重播（看着像没播）。
+            RawAnimation seq = buildReloadSequence(stack, ammoOf(stack), cfg, base);
+            if (!state.isCurrentAnimation(seq)) {
+                state.setAnimation(seq);
+            }
+            return PlayState.CONTINUE;
+        }
+
+        if (stack != null && now - getLastFire(stack) <= FIRE_STATE_TICKS) {
+            // 开火：fire / fire_empty 播完后接 idle 循环
+            int ammo = ammoOf(stack);
+            boolean empty = ammo <= 0;
+            String idle = idleName(cfg, empty);
+            String fire = (empty && cfg != null && cfg.hasAnim("fire_empty")) ? "fire_empty" : "fire";
+            RawAnimation raw = RawAnimation.begin().thenPlay(base + fire).thenPlayAndHold(base + idle);
+            long id = GeoItem.getId(stack);
             long last = getLastFire(stack);
-            if (last != animFireSeen) {
+            if (animFireSeenById.size() > 256) {
+                animFireSeenById.clear();
+            }
+            Long seen = animFireSeenById.get(id);
+            if (seen == null || seen != last) {
                 // 新的一发：强制重启动画（GeckoLib 对相同 RawAnimation 不会自动重启，
                 // 否则连发时只会播一次 fire）
-                animFireSeen = last;
+                animFireSeenById.put(id, last);
                 state.setAnimation(raw);
                 return PlayState.CONTINUE;
             }
-        } else {
-            raw = RawAnimation.begin().thenLoop(base + "idle");
+            return state.setAndContinue(raw);
         }
-        return state.setAndContinue(raw);
+
+        String idle = idleName(cfg, stack != null && ammoOf(stack) <= 0);
+        return state.setAndContinue(RawAnimation.begin().thenLoop(base + idle));
+    }
+
+    /** 栈内弹药数（空栈按满弹处理，与服务端 getAmmo 一致）。 */
+    private int ammoOf(@Nullable ItemStack stack) {
+        return stack == null ? magSize : getAmmo(stack);
+    }
+
+    /** 空仓且有 idle_empty 动画时用 idle_empty，否则用 idle。 */
+    private static String idleName(@Nullable GunAnimConfig cfg, boolean empty) {
+        if (empty && cfg != null && cfg.hasAnim("idle_empty")) {
+            return "idle_empty";
+        }
+        return "idle";
+    }
+
+    /**
+     * 拼一条完整的换弹动画 RawAnimation（照 BlockFront 的 reload 动画序列构建）：
+     * <ul>
+     *   <li>simple：{@code reload_empty}（空仓且存在）或 {@code reload}</li>
+     *   <li>dynamic：{@code reload_start} → 按需压入的 N 段（{@code reload_N} 或 {@code reload}）→ {@code reload_stop}</li>
+     * </ul>
+     * 末尾统一接 {@code thenPlayAndHold(idle)}，避免动画播完后回到 T-pose 或缺失。
+     */
+    private RawAnimation buildReloadSequence(ItemStack stack, int ammo, @Nullable GunAnimConfig cfg, String base) {
+        RawAnimation raw = RawAnimation.begin();
+        boolean added = false;
+        boolean empty = ammo <= 0;
+        if (cfg != null && cfg.reload() != null && cfg.reload().isDynamic()) {
+            GunAnimConfig.Reload r = cfg.reload();
+            if (cfg.hasAnim("reload_start")) {
+                raw.thenPlay(base + "reload_start");
+                added = true;
+            }
+            int need = Math.max(1, Math.min(magSize - ammo, Math.max(1, getReserve(stack))));
+            int perInsert = Math.max(1, r.roundsPerInsert());
+            int steps = (need + perInsert - 1) / perInsert;
+            for (int i = 0; i < steps; i++) {
+                String name = null;
+                if (r.numberedInserts()) {
+                    String numbered = "reload_" + (i + 1);
+                    if (cfg.hasAnim(numbered)) {
+                        name = numbered;
+                    }
+                }
+                if (name == null) {
+                    name = "reload";
+                }
+                if (cfg.hasAnim(name)) {
+                    raw.thenPlay(base + name);
+                    added = true;
+                }
+            }
+            if (cfg.hasAnim("reload_stop")) {
+                raw.thenPlay(base + "reload_stop");
+                added = true;
+            }
+        } else {
+            String pick = null;
+            if (empty && cfg != null && cfg.hasAnim("reload_empty")) {
+                pick = "reload_empty";
+            } else if (cfg != null && cfg.hasAnim("reload")) {
+                pick = "reload";
+            } else if (cfg != null && cfg.hasAnim("reload_empty")) {
+                pick = "reload_empty";
+            } else {
+                pick = "reload"; // 无配置兜底（旧行为）
+            }
+            raw.thenPlay(base + pick);
+            added = true;
+        }
+        if (!added) {
+            raw.thenLoop(base + idleName(cfg, empty));
+        } else {
+            raw.thenPlayAndHold(base + idleName(cfg, empty));
+        }
+        return raw;
     }
 
     // ---- 换弹（玩家与 AI 共用） ----
@@ -297,10 +454,17 @@ public class GunItem extends Item implements GeoItem {
      */
     public void startReload(LivingEntity owner, ItemStack s) {
         Level level = owner.level();
+        // 给这把枪的 stack 分配 GeckoLib 动画实例 id（每个 stack 独立的 AnimationController，
+        // 否则同一把枪的所有 stack —— 玩家主手、HUD 图标、AI 士兵的枪 —— 共用一个控制器，互相顶掉动画）
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) {
+            GeoItem.getOrAssignId(s, sl);
+        }
         // 创造模式备弹为 0 也允许换弹（无限补给，会在换弹完成时补满）
         boolean hasReserve = getReserve(s) > 0 || isCreative(owner);
         if (getAmmo(s) < magSize && hasReserve && getReloadFinish(s) == 0) {
-            setReloadFinish(s, level.getGameTime() + reloadTicks);
+            long now = level.getGameTime();
+            int duration = reloadDurationTicks(s, getAmmo(s));
+            setReloadTiming(s, now, now + duration, duration);
             // 空仓换弹有单独的一条音（拉栓/压弹动作不同）
             level.playSound(null, owner.getX(), owner.getY() + 1.0D, owner.getZ(),
                     GunSounds.reload(getGunId(), getAmmo(s) <= 0),
@@ -321,6 +485,9 @@ public class GunItem extends Item implements GeoItem {
      */
     public boolean tickReload(LivingEntity owner, ItemStack s) {
         long now = owner.level().getGameTime();
+        if (owner.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            GeoItem.getOrAssignId(s, sl);
+        }
         long fin = getReloadFinish(s);
         if (fin <= 0 || now < fin) {
             return false;
@@ -336,7 +503,7 @@ public class GunItem extends Item implements GeoItem {
         int take = Math.min(magSize - loaded, reserve);
         setAmmo(s, loaded + take);
         setReserve(s, reserve - take);
-        setReloadFinish(s, 0);
+        setReloadTiming(s, 0, 0, 0);
         if (isCreative(owner) && reserve - take <= 0) {
             setReserve(s, reserveSize);
         }
@@ -395,6 +562,9 @@ public class GunItem extends Item implements GeoItem {
         }
         // 首次拿到枪时按满弹初始化（BlockFront 发枪即满弹）
         boolean dirty = ensureInitialized(s);
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) {
+            GeoItem.getOrAssignId(s, sl);
+        }
         if (tickReload(player, s)) {
             dirty = true;
         }
@@ -420,6 +590,9 @@ public class GunItem extends Item implements GeoItem {
 
     /** 尝试开火：换弹中 / 无弹 / 哑火则失败。客户端本地预测消费弹量。 */
     public boolean tryFire(LivingEntity owner, ItemStack stack) {
+        if (owner.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            GeoItem.getOrAssignId(stack, sl);
+        }
         if (getReloadFinish(stack) > 0) {
             return false;
         }

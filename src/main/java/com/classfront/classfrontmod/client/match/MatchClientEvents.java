@@ -117,6 +117,13 @@ public final class MatchClientEvents {
             //   否则换存档后 HUD 会先闪一下上一个存档的比赛数据。
             // 若此刻还在死亡镜头里（renderHand 被关掉），先把第一人称手持渲染还原，别带到主菜单/新世界。
             DeathCamController.reset(mc);
+            DeathCinematic.reset(mc);
+            WarmupCinematic.reset(mc);
+            DownedClientState.reset();
+            DownedClientInput.reset(mc);
+            com.classfront.classfrontmod.client.voice.VoiceSettingsClient.reset();
+            TeamSettingsClient.reset();
+            DownedScreenFilter.tick(mc);
             if (DominationClientState.active() || !DominationClientState.points().isEmpty()) {
                 DominationClientState.reset();
                 ClassSelectState.reset();
@@ -129,9 +136,14 @@ public final class MatchClientEvents {
         // ★ 对局边界清场：一局打完（→ none）/ 新一局开始（none → 任意）时把上一局的尸体全清掉，
         //   否则尸体、以及挂在它们上面的死亡相机都会残留到下一局。
         clearCorpsesOnStageChange();
-        // 对局死亡镜头：阵亡→相机钉尸体头部→5 秒后渐暗→自动重生
-        DeathCamController.clientTick(mc, mc.level);
-        DeathCamController.computeFade(mc.level);
+        // 倒地（DBNO）：刷新状态快照、处理「彻底死亡→立即重生」、轮询 救援(F)/拖动(右键) 输入
+        DownedClientState.clientTick(mc);
+        DownedClientInput.tick(mc);
+        DownedScreenFilter.tick(mc);
+        // 彻底死亡镜头：尸体 → 上空俯视 → 出生点新玩家视角（镜头飞完才请求重生）
+        DeathCinematic.tick(mc);
+        // 准备阶段过场运镜：沿路径点播放电影式运镜（结束时自动交还相机）
+        WarmupCinematic.tick(mc);
         lockOffhand(mc);
         // M 键：请求服务端开兵种选择屏
         MatchKeyBindings.poll(mc);
@@ -322,10 +334,14 @@ public final class MatchClientEvents {
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+            return;
+        }
         // ColorModulator 是全局 uniform（由 RenderSystem.setShaderColor 控制），原版实体 / 方块
         // 渲染后可能残留非白色值（常见如洋红 (1,0,1,~0)）。我们的世界环与子弹曳光都用顶点色 +
         // RenderType.lines（其着色器会乘 ColorModulator），残留洋红会把曳光染成紫色、世界环也变色。
-        // 这里无条件复位成白色，保证它们按顶点色绘制（与尸体渲染的复位口径一致）。
+        // 只在本阶段复位：RenderLevelStageEvent 每个阶段都会触发，若在所有阶段无条件重置，
+        // 会打断其它阶段的 shader 颜色状态（实体多时表现为画面明暗乱闪）。
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         MatchWorldRender.render(event);
         BulletTracerManager.render(event);
@@ -352,26 +368,6 @@ public final class MatchClientEvents {
     }
 
     /**
-     * 死亡镜头末尾的「渐暗 → 重生」：在所有 GUI 层之后盖一层全屏黑，alpha 由
-     * {@link DeathCamController} 计算（阵亡满 5 秒才开始渐浓，盖住 HUD 一起黑掉）；
-     * 之后再画「重生倒计时」面板（盖在渐暗之上，保证倒计时全程可见）。
-     */
-    @SubscribeEvent
-    public static void onRenderGuiLayerPost(RenderGuiLayerEvent.Post event) {
-        if (!DominationClientState.active()) {
-            return;
-        }
-        int width = Minecraft.getInstance().getWindow().getGuiScaledWidth();
-        int height = Minecraft.getInstance().getWindow().getGuiScaledHeight();
-        float a = DeathCamController.fadeAlpha();
-        if (a > 0.0F) {
-            DeathCamController.drawFade(event.getGuiGraphics(), width, height);
-        }
-        // 倒计时面板：即便还没开始渐暗（a==0）也要画，且画在渐暗之上。
-        DeathCamController.drawOverlay(event.getGuiGraphics(), width, height);
-    }
-
-    /**
      * 名牌：对局中只让「同队 + 有视线 + ≤20 格」的单位显示名字，敌人不显示。
      *
      * <p>只在征服模式进行时接管 —— 单人挖矿时名牌行为完全不受影响。</p>
@@ -390,6 +386,12 @@ public final class MatchClientEvents {
         if (self == null || entity == self) {
             return;
         }
+        // 倒地单位（玩家与 AI）的名称标签统一由 DownedNameplateRenderer 手动画（带呼救呼吸灯），
+        // 这里必须禁掉原版名牌避免重复；彻底死亡后状态快照里移除。
+        if (DownedClientState.view(entity.getUUID()) != null) {
+            event.setCanRender(TriState.FALSE);
+            return;
+        }
         MatchTeam mine = DominationClientState.myTeam();
         MatchTeam theirs = teamOf(entity);
         boolean friendly = mine != null && mine.equals(theirs);
@@ -405,6 +407,30 @@ public final class MatchClientEvents {
             event.setContent(Component.literal(entity.getName().getString())
                     .withStyle(style -> style.withColor(
                             net.minecraft.network.chat.TextColor.fromRgb(theirs.getColor()))));
+        }
+    }
+
+    /**
+     * 准备阶段过场运镜期间冻结移动输入（不能边看运镜边乱跑）。
+     * 事件在 {@code input.tick()} 之后、原版移动结算之前触发。
+     */
+    @SubscribeEvent
+    public static void onMovementInput(net.neoforged.neoforge.client.event.MovementInputUpdateEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || event.getEntity() != mc.player || !WarmupCinematic.locksInput()) {
+            return;
+        }
+        net.minecraft.client.player.Input input = event.getInput();
+        input.up = false;
+        input.down = false;
+        input.left = false;
+        input.right = false;
+        input.jumping = false;
+        input.shiftKeyDown = false;
+        input.forwardImpulse = 0.0F;
+        input.leftImpulse = 0.0F;
+        if (mc.player.isSprinting()) {
+            mc.player.setSprinting(false);
         }
     }
 

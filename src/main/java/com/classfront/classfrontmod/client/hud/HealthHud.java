@@ -111,8 +111,13 @@ public final class HealthHud {
             }
         }
 
-        // ---- 受伤闪烁（命中 / 擦弹 + 血量差），全屏红晕 ----
-        float flash = Math.max(ClientHealthTracker.hitFlash, ClientHealthTracker.damageFlash / 0.8F);
+        // ---- 受伤闪烁（命中 + 血量差），全屏红晕 ----
+        // 用 partialTick 在上一 tick / 本 tick 之间插值：原来直接拿 20Hz 的 tick 值去画全屏 alpha，
+        // 中弹或连续掉血时整屏红晕会一阶一阶地跳（肉眼就是「闪烁」）。
+        float pt = Mth.clamp(partial, 0.0F, 1.0F);
+        float hit = Mth.lerp(pt, ClientHealthTracker.prevHitFlash, ClientHealthTracker.hitFlash);
+        float dmg = Mth.lerp(pt, ClientHealthTracker.prevDamageFlash, ClientHealthTracker.damageFlash);
+        float flash = Math.max(hit, dmg / 0.8F);
         if (flash > 0.01F) {
             int a = (int) (Math.min(flash, 1.0F) * 0.18F * 255.0F);
             gfx.fill(0, 0, gfx.guiWidth(), gfx.guiHeight(), (a << 24) | 0xFF0000);

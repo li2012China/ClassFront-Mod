@@ -5,15 +5,27 @@ import com.classfront.classfrontmod.gun.item.GunItem;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.cache.object.GeoCube;
+import software.bernie.geckolib.cache.object.GeoQuad;
+import software.bernie.geckolib.cache.object.GeoVertex;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 import software.bernie.geckolib.util.RenderUtil;
@@ -62,9 +74,28 @@ public class GunItemRenderer extends GeoItemRenderer<GunItem> {
      */
     private static final Set<String> THIRD_PERSON_HIDE = Set.of("arms", "right", "left");
 
+    /** 第一人称手臂占位骨骼：geo 里它们是零宽 UV 的 cube，只用来定位，不能直接渲染。 */
+    private static final Set<String> ARM_BONES = Set.of("left", "right");
+
+    /** 枪口火光挂点：geo 模型里的 {@code muzzleflash} locator 骨骼（缺该骨骼的枪退回 eject / gun）。 */
+    private static final String[] MUZZLE_BONE_CANDIDATES = {"muzzleflash", "eject", "gun"};
+    /** 火光持续时间（tick）：开火后同一 tick + 下一 tick 可见，约 50~100ms，和原来 1 tick 粒子相近。 */
+    private static final int MUZZLE_FLASH_TICKS = 1;
+    private static final ResourceLocation[] MUZZLE_FLASH_TEXTURES = {
+            ResourceLocation.fromNamespaceAndPath("classfrontmod", "textures/particle/muzzle_flash/flash0.png"),
+            ResourceLocation.fromNamespaceAndPath("classfrontmod", "textures/particle/muzzle_flash/flash1.png"),
+            ResourceLocation.fromNamespaceAndPath("classfrontmod", "textures/particle/muzzle_flash/flash2.png"),
+            ResourceLocation.fromNamespaceAndPath("classfrontmod", "textures/particle/muzzle_flash/flash3.png"),
+    };
+
     private ItemDisplayContext context = ItemDisplayContext.NONE;
+    /** 当前模型用于挂枪口火光的骨骼名（每帧从模型里解析，null = 没有可用挂点）。 */
+    private String muzzleBoneName;
     private final Map<String, AimState> states = new HashMap<>();
     private AimState state;
+    /** 缓存的标准/纤细玩家手臂模型（用于第一人称渲染玩家自己的皮肤手臂）。 */
+    private PlayerModel<AbstractClientPlayer> normalArms;
+    private PlayerModel<AbstractClientPlayer> slimArms;
 
     public GunItemRenderer(GeoModel<GunItem> model) {
         super(model);
@@ -83,6 +114,13 @@ public class GunItemRenderer extends GeoItemRenderer<GunItem> {
                           int packedLight, int packedOverlay, int colour) {
         super.preRender(pose, gun, model, buffer, bufferIn, isReRender, partialTick,
                 packedLight, packedOverlay, colour);
+        muzzleBoneName = null;
+        for (String candidate : MUZZLE_BONE_CANDIDATES) {
+            if (model.getBone(candidate).isPresent()) {
+                muzzleBoneName = candidate;
+                break;
+            }
+        }
         if (!context.firstPerson()) {
             state = null;
             return;
@@ -91,7 +129,8 @@ public class GunItemRenderer extends GeoItemRenderer<GunItem> {
         // 本帧 preRender 的姿态：测量时用它把骨骼换算回局部空间（此时尚未叠加我们的平移）
         state.base.set(pose.last().pose());
 
-        float progress = GunClientState.aimProgress();
+        // 换弹时 aimAlign 平滑归零：否则 aimpos 对齐会抵消换弹动画里枪的位移，看着像没播动画
+        float progress = GunClientState.aimProgress(partialTick) * GunClientState.aimAlign(partialTick);
         if (progress <= 0.001F || !state.hasBone) {
             state.applied.set(0F, 0F, 0F);
             return;
@@ -146,6 +185,15 @@ public class GunItemRenderer extends GeoItemRenderer<GunItem> {
         if (!context.firstPerson() && THIRD_PERSON_HIDE.contains(bone.getName())) {
             return;
         }
+        if (context.firstPerson() && ARM_BONES.contains(bone.getName())) {
+            // 枪模型里的 left/right cube 只是零宽 UV 的定位占位块（贴图是错的），
+            // 真正要画的是玩家自己的手臂，跟着这些骨骼的 idle/fire/reload 动画走。
+            renderFirstPersonArm(pose, bone, buffer, packedLight, packedOverlay);
+            return;
+        }
+        if (muzzleBoneName != null && bone.getName().equalsIgnoreCase(muzzleBoneName)) {
+            renderMuzzleFlash(pose, bone, buffer, gun);
+        }
         if (state != null && AIM_BONE.equalsIgnoreCase(bone.getName())) {
             // posestack 此时 = preRender 姿态 × 我们的平移 × 父链，尚不含本骨骼自身变换。
             // 直接借 GeckoLib 自己的 prepMatrixForBone 求定位点，避免猜 pivot/pos/旋转顺序的约定。
@@ -167,6 +215,169 @@ public class GunItemRenderer extends GeoItemRenderer<GunItem> {
         }
         super.renderRecursively(pose, gun, bone, renderType, buffer, bufferIn, isReRender,
                 partialTick, packedLight, packedOverlay, colour);
+    }
+
+    /**
+     * 枪口火光：画在枪械模型的 {@code muzzleflash} 骨骼（枪口 locator）上，而不是"眼睛前 1 格"
+     * 的独立粒子 —— 枪怎么晃、怎么转、开镜怎么平移，火光都牢牢咬在枪口。
+     *
+     * <p>做法：取骨骼 pivot 在当前 pose 空间的位置作为火光中心；为了让它正对相机，
+     * 新建一个公告板矩阵 B，使 {@code ModelView × B} 的旋转部分为撤去前后的单位阵
+     * （相机平面内 XY 摆放），其中 {@code ModelView} 从 RenderSystem 取。
+     * 第一人称手持渲染（模型视图 = R_cam × pose）与第三人称实体渲染（旋转已烘进 pose）
+     * 两种情况都成立。</p>
+     */
+    private void renderMuzzleFlash(PoseStack pose, GeoBone bone, MultiBufferSource buffer, GunItem gun) {
+        if (context == ItemDisplayContext.GUI || context == ItemDisplayContext.FIXED
+                || context == ItemDisplayContext.GROUND) {
+            return;
+        }
+        ItemStack stack = getCurrentItemStack();
+        if (stack == null || stack.isEmpty()) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return;
+        }
+        long now = mc.level.getGameTime();
+        long last = gun.getLastFire(stack);
+        long age = now - last;
+        if (last <= 0L || age < 0L || age > MUZZLE_FLASH_TICKS) {
+            return;
+        }
+        // 枪口点在当前 pose 空间的坐标：骨骼 pivot（geo 单位 ÷16）
+        PoseStack probe = new PoseStack();
+        probe.last().pose().set(pose.last().pose());
+        RenderUtil.prepMatrixForBone(probe, bone);
+        Vector3f muzzle = new Vector3f(bone.getPivotX() / GEO_UNITS,
+                bone.getPivotY() / GEO_UNITS, bone.getPivotZ() / GEO_UNITS);
+        probe.last().pose().transformPosition(muzzle);
+
+        // 公告板：B 的旋转 = ModelView 旋转的逆（正交矩阵转置），保证 MV × B 的旋转为单位阵
+        Matrix4f mv = RenderSystem.getModelViewMatrix();
+        Vector3f c0 = new Vector3f(mv.m00(), mv.m01(), mv.m02());
+        Vector3f c1 = new Vector3f(mv.m10(), mv.m11(), mv.m12());
+        Vector3f c2 = new Vector3f(mv.m20(), mv.m21(), mv.m22());
+        if (c0.lengthSquared() > 1.0E-8F) c0.normalize();
+        if (c1.lengthSquared() > 1.0E-8F) c1.normalize();
+        if (c2.lengthSquared() > 1.0E-8F) c2.normalize();
+        Matrix4f billboard = new Matrix4f(
+                c0.x, c1.x, c2.x, 0.0F,
+                c0.y, c1.y, c2.y, 0.0F,
+                c0.z, c1.z, c2.z, 0.0F,
+                0.0F, 0.0F, 0.0F, 1.0F);
+        billboard.setTranslation(muzzle.x, muzzle.y, muzzle.z);
+        // 每发随机转向 + 选一张火光贴图（同一发子弹的多个渲染上下文结果一致）
+        int hash = gun.getGunId().hashCode() * 31 + (int) (last * 17L);
+        int textureIndex = Math.floorMod(hash, MUZZLE_FLASH_TEXTURES.length);
+        float angle = (float) Math.toRadians(Math.floorMod(hash * 7, 360));
+        float size = 0.34F + Math.floorMod(hash * 3, 4) * 0.04F;
+        billboard.rotateZ(angle);
+        billboard.scale(size, size, size);
+
+        ResourceLocation tex = MUZZLE_FLASH_TEXTURES[textureIndex];
+        VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucentEmissive(tex));
+        float h = 0.5F;
+        vc.addVertex(billboard, -h, -h, 0.0F).setUv(0.0F, 1.0F)
+                .setColor(255, 255, 255, 255).setLight(LightTexture.FULL_BRIGHT)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0.0F, 0.0F, 1.0F);
+        vc.addVertex(billboard, h, -h, 0.0F).setUv(1.0F, 1.0F)
+                .setColor(255, 255, 255, 255).setLight(LightTexture.FULL_BRIGHT)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0.0F, 0.0F, 1.0F);
+        vc.addVertex(billboard, h, h, 0.0F).setUv(1.0F, 0.0F)
+                .setColor(255, 255, 255, 255).setLight(LightTexture.FULL_BRIGHT)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0.0F, 0.0F, 1.0F);
+        vc.addVertex(billboard, -h, h, 0.0F).setUv(0.0F, 0.0F)
+                .setColor(255, 255, 255, 255).setLight(LightTexture.FULL_BRIGHT)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setNormal(0.0F, 0.0F, 1.0F);
+    }
+
+    /**
+     * 第一人称持枪手臂：用枪模型 {@code left}/{@code right} 骨骼的动画变换作为锚点，
+     * 渲染玩家自己的手臂与袖子（取玩家皮肤贴图），避免零宽 UV 占位块造成的「手臂缺失/贴图错乱」。
+     *
+     * <p>锚点算法与 BlockFront 一致：沿父链应用 GeckoLib 骨骼变换 → 取占位 cube 顶点中心 →
+     * 左右各偏移 1/16（纤细 1/32）格 → 下移 0.25 格 → 绕 Y 转 180°。</p>
+     */
+    private void renderFirstPersonArm(PoseStack pose, GeoBone bone, MultiBufferSource buffer,
+                                      int packedLight, int packedOverlay) {
+        Minecraft mc = Minecraft.getInstance();
+        AbstractClientPlayer player = mc.player;
+        if (player == null) {
+            return;
+        }
+        boolean slim = player.getSkin().model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM;
+        PlayerModel<AbstractClientPlayer> model = playerModel(mc, slim);
+        boolean left = "left".equalsIgnoreCase(bone.getName());
+        ModelPart arm = left ? model.leftArm : model.rightArm;
+        ModelPart sleeve = left ? model.leftSleeve : model.rightSleeve;
+        // 与 BlockFront (mD.a) 一致：原版手臂 model 的 x/y/z 是建模时的 ±5px / 2px 偏移，
+        // 这里必须连同旋转一起清零，否则手臂会整体偏移 (0.3125, 0.125, 0) 格。
+        arm.x = arm.y = arm.z = 0.0F;
+        sleeve.x = sleeve.y = sleeve.z = 0.0F;
+        arm.xRot = arm.yRot = arm.zRot = 0.0F;
+        sleeve.xRot = sleeve.yRot = sleeve.zRot = 0.0F;
+        arm.visible = sleeve.visible = true;
+
+        pose.pushPose();
+        RenderUtil.prepMatrixForBone(pose, bone);
+        Vector3f center = new Vector3f();
+        boneCubeCenter(bone, center);
+        float half = slim ? 0.03125F : 0.0625F;
+        float sideShift = left ? -half : half;
+        pose.translate(center.x - sideShift, center.y - 0.25F, center.z);
+        pose.mulPose(new Quaternionf().rotateY((float) Math.PI));
+        VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucent(player.getSkin().texture()));
+        arm.render(pose, vc, packedLight, OverlayTexture.NO_OVERLAY);
+        sleeve.render(pose, vc, packedLight, OverlayTexture.NO_OVERLAY);
+        // 中枪血渍：第一人称自己的手臂也按血渍量叠一层血迹贴图（与第三人称渲染层同款）
+        float blood = com.classfront.classfrontmod.client.blood.ClientBlood.get(player);
+        if (blood > 0.02F) {
+            int alpha = Math.min(255, Math.max(0, Math.round(blood * 255.0F)));
+            VertexConsumer bvc = buffer.getBuffer(RenderType.entityTranslucent(
+                    com.classfront.classfrontmod.client.blood.BloodRenderLayer.BLOOD_TEXTURE));
+            arm.render(pose, bvc, packedLight, OverlayTexture.NO_OVERLAY, (alpha << 24) | 0x00FFFFFF);
+            sleeve.render(pose, bvc, packedLight, OverlayTexture.NO_OVERLAY, (alpha << 24) | 0x00FFFFFF);
+        }
+        pose.popPose();
+    }
+
+    private PlayerModel<AbstractClientPlayer> playerModel(Minecraft mc, boolean slim) {
+        if (slim) {
+            if (slimArms == null) {
+                slimArms = new PlayerModel<>(mc.getEntityModels().bakeLayer(ModelLayers.PLAYER_SLIM), true);
+            }
+            return slimArms;
+        }
+        if (normalArms == null) {
+            normalArms = new PlayerModel<>(mc.getEntityModels().bakeLayer(ModelLayers.PLAYER), false);
+        }
+        return normalArms;
+    }
+
+    /** 取骨骼所有占位 cube 顶点包围盒中心（模型空间，已 ÷16）。 */
+    private static void boneCubeCenter(GeoBone bone, Vector3f out) {
+        float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, minZ = Float.MAX_VALUE;
+        float maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE, maxZ = -Float.MAX_VALUE;
+        for (GeoCube cube : bone.getCubes()) {
+            for (GeoQuad quad : cube.quads()) {
+                if (quad == null) {
+                    continue;
+                }
+                for (GeoVertex vertex : quad.vertices()) {
+                    Vector3f p = vertex.position();
+                    minX = Math.min(minX, p.x()); maxX = Math.max(maxX, p.x());
+                    minY = Math.min(minY, p.y()); maxY = Math.max(maxY, p.y());
+                    minZ = Math.min(minZ, p.z()); maxZ = Math.max(maxZ, p.z());
+                }
+            }
+        }
+        if (minX == Float.MAX_VALUE) {
+            out.set(bone.getPivotX() / GEO_UNITS, bone.getPivotY() / GEO_UNITS, bone.getPivotZ() / GEO_UNITS);
+        } else {
+            out.set((minX + maxX) * 0.5F, (minY + maxY) * 0.5F, (minZ + maxZ) * 0.5F);
+        }
     }
 
     private static boolean isFinite(float v) {

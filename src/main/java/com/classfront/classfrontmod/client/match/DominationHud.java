@@ -79,24 +79,30 @@ public final class DominationHud {
     }
 
     public static void render(GuiGraphics gfx, DeltaTracker delta) {
-        if (com.classfront.classfrontmod.client.match.DeathCamController.hideHud()) return;
+        // 倒地 / 死亡转场整屏让位（过场运镜不走这里：它只隐藏常规 HUD 元素，仍要保留中下方动员字幕）
+        if (DownedClientState.selfDowned() || DeathCinematic.active()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) {
             return;
         }
-        if (DominationClientState.active()) {
-            renderWorldMarkers(gfx, mc);
+        boolean cinematic = WarmupCinematic.overlayActive();
+        if (DominationClientState.active() && !cinematic) {
+            renderWorldMarkers(gfx, mc, delta);
             renderBar(gfx, mc);
         }
         // 热身阶段：顶部 HUD 显示「正在等待玩家 (n/20)」（照 BF 的 PRE_GAME 状态行），
         // 取代旧的热身提示消息。正式开打后这条自动消失。
-        if (DominationClientState.isWarmup()) {
+        if (DominationClientState.isWarmup() && !cinematic) {
             renderWarmupWaiting(gfx, mc);
         }
-        renderAnnounce(gfx, mc);
-        // 击杀 / 助攻 / 爆头的 HUD 弹出提示（BF 的 popup message），画在准星左上方
-        MatchPopups.render(gfx, mc);
-        renderBanner(gfx, mc);
+        if (!cinematic) {
+            renderAnnounce(gfx, mc);
+            // 击杀 / 助攻 / 爆头的 HUD 弹出提示（BF 的 popup message），画在准星左上方
+            MatchPopups.render(gfx, mc);
+            renderBanner(gfx, mc);
+        }
+        // 准备阶段战前动员字幕（屏幕中下方）：过场运镜期间也保留（黑边之内、屏幕中下方）
+        com.classfront.classfrontmod.client.voice.RallySubtitleRenderer.render(gfx, mc);
     }
 
     // ---------------------------------------------------------------- 世界标记（屏幕空间）
@@ -113,8 +119,12 @@ public final class DominationHud {
      * <p>世界投影矩阵取自 {@link MatchWorldRender} 缓存的上一帧数据 —— GUI 阶段的
      * {@code RenderSystem} 已经换成正交投影，不能拿来投世界坐标。</p>
      */
-    private static void renderWorldMarkers(GuiGraphics gfx, Minecraft mc) {
+    private static void renderWorldMarkers(GuiGraphics gfx, Minecraft mc, DeltaTracker delta) {
         if (mc.screen != null || !MatchWorldRender.haveFrame()) {
+            return;
+        }
+        // 举枪/开镜时让出准星：据点标志全部在屏幕空间中绘制，会盖在机瞄与枪模上挡视野。
+        if (com.classfront.classfrontmod.gun.client.GunClientState.aimProgress() > 0.12F) {
             return;
         }
         Matrix4f projection = MatchWorldRender.projection();
@@ -127,10 +137,20 @@ public final class DominationHud {
         int sw = mc.getWindow().getGuiScaledWidth();
         int sh = mc.getWindow().getGuiScaledHeight();
 
-        for (CapturePoint point : DominationClientState.points()) {
+        // 近的优先：遮挡/重叠判断都以近点为先，避免远处图标挡住近处。
+        List<CapturePoint> points = new java.util.ArrayList<>(DominationClientState.points());
+        points.sort(java.util.Comparator.comparingDouble(p -> camPos.distanceToSqr(p.getCenter())));
+        // 已占用的屏幕矩形（[x0,y0,x1,y1]）：重叠的远处图标让位，避免堆成一坨糊在准星上
+        List<int[]> occupied = new java.util.ArrayList<>();
+
+        for (CapturePoint point : points) {
             Vec3 center = point.getCenter();
             double distance = camPos.distanceTo(center);
-            if (distance > WORLD_MARKER_MAX_DISTANCE) {
+            if (distance > WORLD_MARKER_MAX_DISTANCE || distance < WORLD_MARKER_MIN_DRAWDIST) {
+                continue;
+            }
+            // 视线被地形/建筑挡住就不画（不再“全知”地透墙显示，也不抢在最上层）
+            if (!hasLineOfSight(mc, camPos, center.add(0.0, 1.2, 0.0))) {
                 continue;
             }
             float[] screen = project(center, camPos, projection, view);
@@ -150,12 +170,40 @@ public final class DominationHud {
                     continue;
                 }
             }
-            drawWorldMarker(gfx, font, point, cx, cy, distance);
+            int tiles = iconTiles(distance);
+            int size = tiles * ICON;
+            int x = cx - size / 2;
+            int y = cy - size - 4;
+            int[] rect = markerRect(x, y, size, tiles);
+            // 与已画标志重叠：整体向上让一格，仍重叠就跳过（远处让近处）
+            boolean overlap = true;
+            for (int attempt = 0; attempt < 3 && overlap; attempt++) {
+                overlap = false;
+                for (int[] r : occupied) {
+                    if (rect[0] < r[2] && rect[2] > r[0] && rect[1] < r[3] && rect[3] > r[1]) {
+                        overlap = true;
+                        break;
+                    }
+                }
+                if (overlap && attempt < 2) {
+                    int shift = (rect[3] - rect[1]) + 2;
+                    y -= shift;
+                    rect = markerRect(x, y, size, tiles);
+                }
+            }
+            if (overlap) {
+                continue;
+            }
+            occupied.add(rect);
+            drawWorldMarker(gfx, font, point, cx, y, size, tiles, distance);
         }
 
         for (var ammo : DominationClientState.ammoPoints()) {
             Vec3 center = ammo.getCenter();
             if (camPos.distanceTo(center) > WORLD_MARKER_MAX_DISTANCE) {
+                continue;
+            }
+            if (!hasLineOfSight(mc, camPos, center.add(0.0, 0.8, 0.0))) {
                 continue;
             }
             float[] screen = project(center, camPos, projection, view);
@@ -170,6 +218,33 @@ public final class DominationHud {
             gfx.blit(ICON_AMMO, cx - 5, cy - 16, 0.0F, 0.0F, 10, 10, 10, 10);
         }
     }
+
+    /** 据点图标在屏幕上的占位矩形（含进度条与距离文字），用于重叠避让。 */
+    private static int[] markerRect(int x, int y, int size, int tiles) {
+        int bh = Math.max(2, tiles);
+        int by = y + size + 1;
+        return new int[]{x - 2, y - 2, x + size + 2, by + bh + 11};
+    }
+
+    /** 从相机到目标点做一次方块碰撞射线检测；被挡住返回 false。 */
+    private static boolean hasLineOfSight(Minecraft mc, Vec3 from, Vec3 to) {
+        if (mc.level == null) {
+            return true;
+        }
+        net.minecraft.world.phys.BlockHitResult hit = mc.level.clip(new net.minecraft.world.level.ClipContext(
+                from, to, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+        if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+            return true;
+        }
+        double hitDist = hit.getLocation().distanceToSqr(from);
+        double targetDist = to.distanceToSqr(from);
+        // 命中点几乎就在目标处（比如目标贴墙）时仍算可见
+        return hitDist >= targetDist - 1.0;
+    }
+
+    /** 距离下限：站在点旁边时不再糊一个大图标在脸上。 */
+    private static final double WORLD_MARKER_MIN_DRAWDIST = 5.0;
 
     /** 世界坐标 → GUI 像素坐标；在相机背后返回 {@code null}。 */
     @Nullable
@@ -189,14 +264,11 @@ public final class DominationHud {
     }
 
     private static void drawWorldMarker(GuiGraphics gfx, Font font, CapturePoint point,
-                                        int cx, int cy, double distance) {
+                                        int cx, int y, int size, int tiles, double distance) {
         MatchTeam owner = point.getOwner();
         ResourceLocation icon = owner == null ? ICON_NEUTRAL
                 : (owner.isTeamA() ? ICON_TEAM_A : ICON_TEAM_B);
-        int tiles = iconTiles(distance);
-        int size = tiles * ICON;
         int x = cx - size / 2;
-        int y = cy - size - 4;                      // 挂在点位上方
 
         // 整数倍缩放：translate 到目标位置后 scale(tiles)，再按 1:1 画 —— 位置精确、边缘锐利
         PoseStack pose = gfx.pose();
@@ -214,6 +286,12 @@ public final class DominationHud {
         }
         pose.popPose();
 
+        // 据点字母画在图标正中间（白字+阴影，跟顶部 HUD 图标一致）
+        String title = point.title == null ? "" : point.title;
+        int tw = font.width(title);
+        gfx.drawString(font, title, cx - tw / 2, y + (size - font.lineHeight) / 2 + 1,
+                0xFFFFFFFF, true);
+
         // 进度条：谁在推就用谁的颜色（粗细跟着图标放大，远处也不会细到看不见）
         int by = y + size + 1;
         int bh = Math.max(2, tiles);
@@ -224,9 +302,7 @@ public final class DominationHud {
                     0xFF000000 | DominationClientState.colorOf(point.getCurrentOwner()));
         }
 
-        // 点名（图标上方）与距离（图标下方）—— 字号恒定，GUI 层字体天然清晰
-        int color = 0xFF000000 | DominationClientState.colorOf(point.getCurrentOwner());
-        gfx.drawString(font, point.title, cx - font.width(point.title) / 2, y - 10, color, true);
+        // 距离（图标下方）—— 字号恒定，GUI 层字体天然清晰
         String dist = String.format("%.0fm", distance);
         gfx.drawString(font, dist, cx - font.width(dist) / 2, by + bh + 2, 0xFFFFFFFF, true);
     }
@@ -274,7 +350,7 @@ public final class DominationHud {
         // ③ 占领点指示条
         if (!points.isEmpty()) {
             for (int i = 0; i < points.size(); i++) {
-                drawPointIcon(gfx, points.get(i), cursor + i * GAP, y);
+                drawPointIcon(gfx, font, points.get(i), cursor + i * GAP, y);
             }
             cursor += iconsW + SP;
         }
@@ -309,8 +385,8 @@ public final class DominationHud {
         gfx.drawString(font, text, x + (w - font.width(text)) / 2, y, 0xFFFFFFFF, true);
     }
 
-    /** 单个占领点：归属图标 + 下方进度条（争夺中叠加闪烁层）。 */
-    private static void drawPointIcon(GuiGraphics gfx, CapturePoint point, int x, int y) {
+    /** 单个占领点：归属图标（中心带据点字母）+ 下方进度条（争夺中叠加闪烁层）。 */
+    private static void drawPointIcon(GuiGraphics gfx, Font font, CapturePoint point, int x, int y) {
         MatchTeam owner = point.getOwner();
         ResourceLocation icon = owner == null ? ICON_NEUTRAL
                 : (owner.isTeamA() ? ICON_TEAM_A : ICON_TEAM_B);
@@ -321,6 +397,11 @@ public final class DominationHud {
             gfx.blit(ICON_FLICKER, x, y, 0.0F, 0.0F, ICON, ICON, ICON, ICON);
             gfx.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         }
+        // 据点字母居中在图标内（原来只有纯色底、没有字母）
+        String title = point.title == null ? "" : point.title;
+        int tw = font.width(title);
+        gfx.drawString(font, title, x + (ICON - tw) / 2, y + (ICON - font.lineHeight) / 2 + 1,
+                0xFFFFFFFF, true);
 
         // 进度条：谁在推就用谁的颜色
         MatchTeam current = point.getCurrentOwner();

@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -41,6 +42,9 @@ public final class MatchEvents {
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
         MatchManager.get().bind(event.getServer().overworld());
+        VoiceSettingsManager.get().load(event.getServer());
+        TeamSettingsManager.get().load(event.getServer());
+        com.classfront.classfrontmod.server.corpse.SableCorpseSpawner.onServerStarted();
     }
 
     @SubscribeEvent
@@ -48,17 +52,26 @@ public final class MatchEvents {
         // 停服时把玩家摆的点位落盘，免得管理员白调一遍。
         // ★ 同时解绑世界并清空内存：本类是 JVM 静态单例，不清的话下一个存档会带着上一个存档的数据开局。
         MatchManager.get().unbind();
+        VoiceSettingsManager.get().unload();
+        TeamSettingsManager.get().unload();
+        ChunkKeeper.clearAll();
     }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         MatchManager.get().tick();
+        DownedManager.get().tick();
+        ServerLevel overworld = event.getServer().overworld();
+        ChunkKeeper.tick(overworld);
+        com.classfront.classfrontmod.server.corpse.SableCorpseSpawner.tick(overworld);
     }
 
     @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             MatchManager.get().onPlayerJoin(player);
+            VoiceSettingsManager.get().syncTo(player);
+            TeamSettingsManager.get().syncTo(player);
         }
     }
 
@@ -203,6 +216,12 @@ public final class MatchEvents {
             event.setCanceled(true);
             return;
         }
+        // 记录本次伤害数值：真正致死（进入倒地）时按力度决定布娃娃被崩飞多远
+        DownedManager.get().noteIncomingDamage(victim, event.getAmount());
+        // 倒地单位（含 AI）：原版伤害不生效，改扣倒地血量
+        if (victim instanceof RecruitEntity downedBot && DownedManager.get().handleIncomingDamage(downedBot, event)) {
+            return;
+        }
         if (victim instanceof Player playerVictim) {
             Entity attacker = event.getSource().getEntity();
             if (attacker instanceof Player playerAttacker && playerAttacker != playerVictim
@@ -213,6 +232,12 @@ public final class MatchEvents {
             // 怪物一律打不到玩家：拦仇恨已经挡掉了主动攻击，这里是「贴脸误伤/流矢」的兜底
             if (attacker instanceof Mob mob && MatchMobControl.controlled(mob)) {
                 event.setCanceled(true);
+            }
+            // 倒地玩家：原版伤害不生效，改为扣「倒地血量」（清零则彻底死亡）。
+            // 放在友军火力/怪物过滤之后：同队误伤依旧打不到倒地者。
+            if (playerVictim instanceof ServerPlayer downedVictim
+                    && DownedManager.get().handleIncomingDamage(downedVictim, event)) {
+                return;
             }
         }
         // 助攻账本：只有真正生效的伤害才记（友军火力等被取消的不算）
@@ -240,9 +265,12 @@ public final class MatchEvents {
         }
     }
 
-    /** 击杀计分与 AI 补员。 */
-    @SubscribeEvent
+    /** 击杀计分与 AI 补员（最高优先级：先决定「进入倒地」还是「真死」，再让尸体/其他监听器处理）。 */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.isCanceled()) {
+            return;
+        }
         MatchManager manager = MatchManager.get();
         if (!manager.isRunning()) {
             return;
@@ -251,13 +279,24 @@ public final class MatchEvents {
         if (level == null || event.getEntity().level() != level) {
             return;
         }
-        if (event.getEntity() instanceof RecruitEntity bot) {
-            manager.mode().onBotKilled(bot, event.getSource());
-            return;
-        }
         if (event.getEntity() instanceof ServerPlayer victim) {
+            // 生命归零 → 改为「倒地」（Down But Not Out）：取消本次死亡，进入 5 血 / 20 秒的挣扎状态。
+            // 只有已经进入「彻底死亡」流程（bypass）的玩家才会真正走下面的死亡结算。
+            if (DownedManager.get().tryEnterDowned(victim, event.getSource())) {
+                event.setCanceled(true);
+                return;
+            }
             // 击杀者可以是真人也可以是 AI，统一在 onPlayerKilled 里结算
             manager.mode().onPlayerKilled(victim, event.getSource());
+            return;
+        }
+        if (event.getEntity() instanceof RecruitEntity bot) {
+            // AI 也一样：先进入倒地待救（队友可救 / 敌人可处决），彻底死亡才计击杀与补员
+            if (DownedManager.get().tryEnterDowned(bot, event.getSource())) {
+                event.setCanceled(true);
+                return;
+            }
+            manager.mode().onBotKilled(bot, event.getSource());
         }
     }
 }

@@ -136,7 +136,7 @@ public final class GunHud {
         }
 
         // 机瞄（按住右键）时准星让位给机械瞄具：随举枪进度淡出，完全举枪后彻底不画。
-        float aim = GunClientState.aimProgress();
+        float aim = GunClientState.aimProgress(delta.getGameTimeDeltaPartialTick(false));
         if (aim >= 0.995F) {
             return;
         }
@@ -227,7 +227,7 @@ public final class GunHud {
         if (reloading) {
             gfx.drawString(mc.font, reloadText, tx + contentW - mc.font.width(reloadText), ty, 0xFFAAAAAA, false);
             long now = mc.level == null ? 0 : mc.level.getGameTime();
-            float total = Math.max(1.0F, gun.getReloadTicks());
+            float total = Math.max(1.0F, gun.getReloadTotal(stack));
             float left = Mth.clamp(fin - now, 0.0F, total);
             float prog = (total - left) / total;
             // 照搬耐力条：1px 白线，吸附在弹药面板顶边

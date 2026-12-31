@@ -8,7 +8,9 @@ import com.classfront.classfrontmod.entity.bot.BotAvoidGrenadeGoal;
 import com.classfront.classfrontmod.entity.bot.BotClass;
 import com.classfront.classfrontmod.entity.bot.BotClimbGoal;
 import com.classfront.classfrontmod.entity.bot.BotEntityBase;
+import com.classfront.classfrontmod.entity.bot.BotExecuteGoal;
 import com.classfront.classfrontmod.entity.bot.BotHealAllyGoal;
+import com.classfront.classfrontmod.entity.bot.BotReviveGoal;
 import com.classfront.classfrontmod.entity.bot.BotObjectiveGoal;
 import com.classfront.classfrontmod.entity.bot.BotOpenDoorGoal;
 import com.classfront.classfrontmod.entity.bot.BotReloadGoal;
@@ -112,6 +114,9 @@ public class RecruitEntity extends BotEntityBase {
     /** 张嘴/气泡时长（tick），同步给客户端供渲染。 */
     private static final EntityDataAccessor<Integer> DATA_SPEAKING =
             SynchedEntityData.defineId(RecruitEntity.class, EntityDataSerializers.INT);
+    /** 倒地（DBNO）状态：同步给客户端让渲染器把身体放倒在地。 */
+    private static final EntityDataAccessor<Boolean> DATA_DOWNED =
+            SynchedEntityData.defineId(RecruitEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** 感知扫描周期（tick）：与 BF 的 {@code oW = 10} 一致。 */
     private static final int AWARENESS_INTERVAL = 10;
@@ -173,8 +178,8 @@ public class RecruitEntity extends BotEntityBase {
     private VoicePack voicePack;
     /** 个体音高 0.90~1.00，每个 Bot 出生固定一次 —— 一群 AI 同时说话不像同一个人复读。 */
     private final float voicePitch = 1.0F - 0.1F * (float) Math.random();
-    /** 短冷却：两次语音最小间隔 2 秒（40 tick）。 */
-    private int voiceShortCd = (int) (40.0 + 300.0 * Math.random());
+    /** 短冷却：两次语音最小间隔 2 秒（40 tick）。初值缩短到 0.25~2.5 秒，避免开局长时间没人说话。 */
+    private int voiceShortCd = (int) (5.0 + 45.0 * Math.random());
     /** 长冷却：主动语音间隔 2~17 秒；初值 120 = 出生后 6 秒静默，避免开局齐喊。 */
     private int voiceLongCd = 120;
     /** 被动（受伤）语音冷却。 */
@@ -231,7 +236,19 @@ public class RecruitEntity extends BotEntityBase {
 
     private void assignRandomName() {
         String surname = SURNAMES[this.random.nextInt(SURNAMES.length)];
-        String given = GIVEN_NAMES[this.random.nextInt(GIVEN_NAMES.length)];
+        String given;
+        if (this.random.nextBoolean()) {
+            // 两个字：姓 + 单字名
+            given = GIVEN_NAMES[this.random.nextInt(GIVEN_NAMES.length)];
+        } else {
+            // 三个字：姓 + 双字名（两字不重复）
+            String a = GIVEN_NAMES[this.random.nextInt(GIVEN_NAMES.length)];
+            String b = GIVEN_NAMES[this.random.nextInt(GIVEN_NAMES.length)];
+            for (int tries = 0; tries < 4 && b.equals(a); tries++) {
+                b = GIVEN_NAMES[this.random.nextInt(GIVEN_NAMES.length)];
+            }
+            given = a + b;
+        }
         this.setCustomName(Component.literal(surname + given));
         this.setCustomNameVisible(true);
     }
@@ -265,7 +282,11 @@ public class RecruitEntity extends BotEntityBase {
         // 投弹：目标躲掩体（看不见但有记忆）时投掷，优先级 0（不抢 LOOK 标志，可与射击并存）
         this.goalSelector.addGoal(0, new BotThrowGoal(this));
         this.goalSelector.addGoal(1, new BotShootGoal(this));
+        // 处决：交战不激烈（无目标/无敌威胁）时优先补掉倒地的敌人，优先于换弹与救人
+        this.goalSelector.addGoal(1, new BotExecuteGoal(this));
         this.goalSelector.addGoal(2, new BotReloadGoal(this));
+        // 倒地队友优先于普通疗伤：先拖到安全处再读条救起（医疗兵 3 秒 / 其他 7 秒）
+        this.goalSelector.addGoal(3, new BotReviveGoal(this));
         this.goalSelector.addGoal(3, new BotHealAllyGoal(this));
         // 爬梯子优先于普通推进：它占住 MOVE 时 BotObjectiveGoal 就进不来
         this.goalSelector.addGoal(4, new BotClimbGoal(this));
@@ -844,6 +865,58 @@ public class RecruitEntity extends BotEntityBase {
         builder.define(DATA_TEAM, "");
         builder.define(DATA_CLASS, BotClass.RIFLEMAN.id());
         builder.define(DATA_SPEAKING, 0);
+        builder.define(DATA_DOWNED, false);
+    }
+
+    // ---- 倒地（DBNO，见 DownedManager）--------------------------------------
+
+    /** 是否处于倒地待救状态（客户端渲染器据此把模型放平）。 */
+    public boolean isBotDowned() {
+        return this.entityData.get(DATA_DOWNED);
+    }
+
+    public void setBotDowned(boolean downed) {
+        this.entityData.set(DATA_DOWNED, downed);
+    }
+
+    /** 进入倒地：停火、停步、禁用 AI（不再开火 / 追击 / 占点），等待队友救援或敌人处决。 */
+    public void enterDowned() {
+        setBotDowned(true);
+        setNoAi(true);
+        setTarget(null);
+        resetCombatMemory();
+        getNavigation().stop();
+        setDeltaMovement(Vec3.ZERO);
+    }
+
+    /** 被救起 / 移除倒地状态：恢复 AI 继续战斗。 */
+    public void exitDowned() {
+        if (isBotDowned()) {
+            setBotDowned(false);
+        }
+        setNoAi(false);
+    }
+
+    /** 仅清理倒地标记（单位已死亡 / 被移除时使用，避免误开 AI）。 */
+    public void exitDownedQuiet() {
+        if (isBotDowned()) {
+            setBotDowned(false);
+        }
+    }
+
+    /** 倒地时向附近玩家广播求救语音（本阵营语音包的受伤声，没有则退回通用求救声）。 */
+    public void callForHelpVoice() {
+        if (level().isClientSide) {
+            return;
+        }
+        ResourceLocation soundId = BotVoiceSounds.SHARED_PANIC.getId();
+        try {
+            if (this.voicePack != null && this.voicePack.hurtSound() != null) {
+                soundId = this.voicePack.hurtSound();
+            }
+        } catch (Throwable ignored) {
+        }
+        sendVoice(soundId, 2.0F, 0);
     }
 
     @Override
@@ -853,15 +926,24 @@ public class RecruitEntity extends BotEntityBase {
         tag.putInt("ClassFrontClass", botClass().id());
         net.minecraft.core.HolderLookup.Provider access = this.level().registryAccess();
         CompoundTag loadout = new CompoundTag();
-        loadout.put("primary", this.armoryPrimary.save(access, new CompoundTag()));
-        loadout.put("pistol", this.armoryPistol.save(access, new CompoundTag()));
-        loadout.put("melee", this.armoryMelee.save(access, new CompoundTag()));
+        // ★ 1.21.1 的 ItemStack#save 对空堆直接抛 IllegalStateException（Cannot encode empty ItemStack）。
+        //   Sable 的生物布娃娃客户端提取会 saveWithoutId 整个实体来拷变体数据，空堆会让其崩掉、尸体不出现。
+        //   这里空堆直接写空 compound，读档用 parseOptional 兼容。
+        loadout.put("primary", saveStack(this.armoryPrimary, access));
+        loadout.put("pistol", saveStack(this.armoryPistol, access));
+        loadout.put("melee", saveStack(this.armoryMelee, access));
         net.minecraft.nbt.ListTag thrown = new net.minecraft.nbt.ListTag();
         for (ItemStack s : this.armoryThrowables) {
-            thrown.add(s.save(access, new CompoundTag()));
+            if (!s.isEmpty()) {
+                thrown.add(s.save(access, new CompoundTag()));
+            }
         }
         loadout.put("throwables", thrown);
         tag.put("ClassFrontLoadout", loadout);
+    }
+
+    private static net.minecraft.nbt.Tag saveStack(ItemStack stack, net.minecraft.core.HolderLookup.Provider access) {
+        return stack.isEmpty() ? new CompoundTag() : stack.save(access, new CompoundTag());
     }
 
     @Override
@@ -872,13 +954,13 @@ public class RecruitEntity extends BotEntityBase {
         if (tag.contains("ClassFrontLoadout")) {
             net.minecraft.core.HolderLookup.Provider access = this.level().registryAccess();
             CompoundTag loadout = tag.getCompound("ClassFrontLoadout");
-            this.armoryPrimary = ItemStack.parse(access, loadout.getCompound("primary")).orElse(ItemStack.EMPTY);
-            this.armoryPistol = ItemStack.parse(access, loadout.getCompound("pistol")).orElse(ItemStack.EMPTY);
-            this.armoryMelee = ItemStack.parse(access, loadout.getCompound("melee")).orElse(ItemStack.EMPTY);
+            this.armoryPrimary = ItemStack.parseOptional(access, loadout.getCompound("primary"));
+            this.armoryPistol = ItemStack.parseOptional(access, loadout.getCompound("pistol"));
+            this.armoryMelee = ItemStack.parseOptional(access, loadout.getCompound("melee"));
             this.armoryThrowables.clear();
             if (loadout.contains("throwables")) {
                 for (var e : loadout.getList("throwables", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
-                    ItemStack s = ItemStack.parse(access, (CompoundTag) e).orElse(ItemStack.EMPTY);
+                    ItemStack s = ItemStack.parseOptional(access, (CompoundTag) e);
                     if (!s.isEmpty()) {
                         this.armoryThrowables.add(s);
                     }
@@ -1066,8 +1148,9 @@ public class RecruitEntity extends BotEntityBase {
         if (sp > 0) {
             setSpeakingTicks(sp - 1);
         }
-        // 入场音
+        // 入场音（强制播一次：不被开局短冷却吞掉，否则 intro 到点被拦下就永远不播了）
         if (introDelay > 0 && --introDelay == 0 && voicePack != null) {
+            voiceShortCd = 0;
             speakVoice(voicePack.introSound());
         }
         // 战吼错峰播放
@@ -1121,6 +1204,10 @@ public class RecruitEntity extends BotEntityBase {
 
     @Override
     public void die(@NotNull DamageSource source) {
+        if (isBotDowned()) {
+            setBotDowned(false);
+            setNoAi(false);
+        }
         if (!level().isClientSide && voicePack != null) {
             // 死亡惨叫：不走语音包，独立通用音 + flags 6（远距离降级 + 死后不中断）
             ResourceLocation scream = source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)

@@ -1,0 +1,13 @@
+{
+  "anims": [
+    "dryfire",
+    "fire",
+    "idle",
+    "reload"
+  ],
+  "dryFireAnimation": true,
+  "reload": {
+    "type": "simple",
+    "time": 6.5
+  }
+}

@@ -27,16 +27,26 @@ public final class WarmupStage extends MatchStage {
         mode.players().teams().forEach(t -> t.setStat(MatchStats.SCORE, 0));
         mode.players().reset();
         mode.clearIntroFlags();
-        for (var player : level.players()) {
+        java.util.List<net.minecraft.server.level.ServerPlayer> players = new java.util.ArrayList<>(level.players());
+        for (var player : players) {
             mode.players().ensureAssigned(player);
+        }
+        // 先下发过场运镜：preparePlayer 可能顺带触发兵种选择屏，客户端收到后会把它推迟到过场结束
+        for (var player : players) {
+            mode.sendWarmupCinematic(player);
+        }
+        for (var player : players) {
             // 冒险模式 + 满血 + 清效果 + 发武器 + 送回出生点
             mode.preparePlayer(player);
+            // 热身音乐 + 战前动员语音/字幕（与过场运镜同时开始）
             mode.playIntro(player);
         }
     }
 
     @Override
     public void onExit(DominationGameMode mode, ServerLevel level) {
+        // 热身结束：收掉还在播放的过场运镜（相机立刻交还玩家）
+        mode.stopWarmupCinematic(level);
         // 开球清场：热身期玩家会乱跑乱丢东西，这里把人拉回出生点、重发装备、清掉落物
         mode.kickoff(level);
         // 补齐双方 AI：这一步之后点位的争夺才真正开始
@@ -52,6 +62,7 @@ public final class WarmupStage extends MatchStage {
         for (var player : level.players()) {
             if (mode.players().getTeam(player.getUUID()) == null) {
                 mode.players().ensureAssigned(player);
+                mode.sendWarmupCinematic(player);
                 mode.preparePlayer(player);
             }
             mode.playIntro(player);

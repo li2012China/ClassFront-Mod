@@ -31,7 +31,7 @@ public final class TracerSync {
         for (int i = 0; i < n; i++) {
             tracers.add(new ClientboundTracerPacket.TracerData(origins.get(i), ends.get(i), color));
         }
-        ClientboundTracerPacket packet = new ClientboundTracerPacket(tracers);
+        ClientboundTracerPacket packet = new ClientboundTracerPacket(shooter.getUUID(), tracers);
         for (ServerPlayer player : sl.players()) {
             if (player.distanceTo(shooter) <= RADIUS) {
                 player.connection.send(new ClientboundCustomPayloadPacket(packet));

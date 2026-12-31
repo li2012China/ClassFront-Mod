@@ -17,7 +17,7 @@ public final class TracerHud {
 
     public static void render(GuiGraphics gfx, DeltaTracker delta) {
         if (com.classfront.classfrontmod.client.match.DeathCamController.hideHud()) return;
-        float i = BulletTracerManager.whizzIntensity();
+        float i = BulletTracerManager.whizzIntensity(delta.getGameTimeDeltaTicks());
         if (i <= 0.01F) {
             return;
         }

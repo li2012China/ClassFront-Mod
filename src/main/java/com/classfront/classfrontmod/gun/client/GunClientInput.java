@@ -76,10 +76,38 @@ public final class GunClientInput {
         }
         localTick++;
         LocalPlayer p = mc.player;
-        // 阵亡期间不响应开火 / 换弹：死亡镜头里相机已钉到尸体，但鼠标点击仍会打进来。
+        // 阵亡期间不响应开火 / 换弹
         if (p.isDeadOrDying()) {
             wasFiring = false;
             pendingClick = false;
+            return;
+        }
+        // 倒地（DBNO）：不能开火 / 换弹 / 瞄准（鼠标键交给 Sable 布娃娃的手臂动作）。
+        // 同时让举枪进度自然回落，避免 FOV 停在开镜状态。
+        if (com.classfront.classfrontmod.client.match.DownedClientState.selfDowned()) {
+            wasFiring = false;
+            wasReloading = false;
+            pendingClick = false;
+            GunClientState.update();
+            GunRecoil.reset();
+            return;
+        }
+        // 正在救援(F) / 拖动(右键)附近倒地队友：同理屏蔽枪械输入
+        if (com.classfront.classfrontmod.client.match.DownedClientInput.handsBusy()) {
+            wasFiring = false;
+            wasReloading = false;
+            pendingClick = false;
+            GunClientState.update();
+            GunRecoil.reset();
+            return;
+        }
+        // 准备阶段过场运镜：镜头被接管，屏蔽枪械输入
+        if (com.classfront.classfrontmod.client.match.WarmupCinematic.locksInput()) {
+            wasFiring = false;
+            wasReloading = false;
+            pendingClick = false;
+            GunClientState.update();
+            GunRecoil.reset();
             return;
         }
         GunClientState.update();
@@ -166,6 +194,11 @@ public final class GunClientInput {
                 || (gun.getReserve(stack) <= 0 && !player.isCreative())) {
             return;
         }
+        // 本地预测：立刻写换弹计时，换弹动画 / HUD 进度条不必等服务端回包即可开始
+        // （服务端随后的 ClientboundAmmoPacket 会按权威剩余 tick 覆盖校正；被拒绝时置 0 清掉）。
+        long now = player.level().getGameTime();
+        int duration = gun.reloadDurationTicks(stack, gun.getAmmo(stack));
+        gun.setReloadTiming(stack, now, now + duration, duration);
         player.level().playSound(player, player.blockPosition(),
                 GunSounds.reload(gun.getGunId(), gun.getAmmo(stack) <= 0),
                 SoundSource.PLAYERS, 1.0f, 1.0f);
@@ -185,8 +218,19 @@ public final class GunClientInput {
         if (mc.player == null) {
             return;
         }
-        // 阵亡时不记录开火按下沿（避免死亡镜头里点一下、重生瞬间立刻走火）
-        if (mc.player.isDeadOrDying()) {
+        // 阵亡 / 倒地 / 正在救援或拖动时：拦截原版左右键（不记录开火按下沿、也不让原版使用物品）
+        // 阵亡（含死亡镜头/等待重生）同样要吞掉攻击：否则对着地上的掉落物等无效实体点击会被服务端
+        // 以「试图攻击无效实体」踢出。
+        boolean downedHands = mc.player.isDeadOrDying()
+                || com.classfront.classfrontmod.client.match.DownedClientState.selfDowned()
+                || com.classfront.classfrontmod.client.match.DownedClientInput.handsBusy()
+                || com.classfront.classfrontmod.client.match.DeathCinematic.active()
+                || com.classfront.classfrontmod.client.match.WarmupCinematic.locksInput();
+        if (downedHands) {
+            if (event.isAttack() || event.isUseItem()) {
+                event.setSwingHand(false);
+                event.setCanceled(true);
+            }
             return;
         }
         ItemStack stack = mc.player.getItemInHand(event.getHand() == null ? InteractionHand.MAIN_HAND : event.getHand());
@@ -234,11 +278,13 @@ public final class GunClientInput {
     /** 机瞄时缩小 FOV（BlockFront 手感）。 */
     @SubscribeEvent
     public static void onComputeFov(ComputeFovModifierEvent event) {
-        if (event.getPlayer() != Minecraft.getInstance().player) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.getPlayer() != mc.player) {
             return;
         }
-        // 机瞄 FOV 随举枪进度平滑收缩（不再瞬间跳变）
-        float progress = GunClientState.aimProgress();
+        // 机瞄 FOV 随举枪进度平滑收缩（用 partialTick 插值后的进度，避免每 tick 跳一下）
+        float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        float progress = GunClientState.aimProgress(partial);
         if (progress > 0.0F) {
             event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(progress, 1.0F, 0.7F));
         }

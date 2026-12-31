@@ -28,6 +28,76 @@ configurations {
     }
 }
 
+// —— Sable / Sable: Ragdolls 的 jarJar 内嵌准备 ——
+// jarJar 拒绝没有 Automatic-Module-Name 的本地文件依赖，这里复制一份并往 MANIFEST.MF 补上模块名。
+def sableJarJarDir = layout.buildDirectory.dir('sable-jarjar')
+tasks.register('prepareSableJarJar') {
+    def sources = [
+        ['libs/sable/sable-neoforge-1.21.1-2.0.7.jar',              'sable-neoforge-1.21.1-2.0.7.jar',              'dev.ryanhcode.sable'],
+        ['libs/sable/sable_player_ragdoll-1.21.1-0.8.1.jar',        'sable_player_ragdoll-1.21.1-0.8.1.jar',        'dev.leo.sableplayerragdoll'],
+        ['libs/IMBlocker-5.6.3-neoforge+1.20.6-1.21.8.jar',         'IMBlocker-5.6.3-neoforge+1.20.6-1.21.8.jar',   'com.reserveword.imblocker'],
+    ]
+    inputs.files(sources.collect { it[0] })
+    outputs.dir(sableJarJarDir)
+    doLast {
+        def outDir = sableJarJarDir.get().asFile
+        outDir.mkdirs()
+        sources.each { src, name, moduleName ->
+            def srcFile = file(src)
+            def outFile = new File(outDir, name)
+            new java.util.zip.ZipOutputStream(new FileOutputStream(outFile)).withCloseable { zos ->
+                new java.util.zip.ZipFile(srcFile).withCloseable { zf ->
+                    zf.entries().each { e ->
+                        if (e.isDirectory()) return
+                        def bytes
+                        if (e.name == 'META-INF/MANIFEST.MF') {
+                            def text = zf.getInputStream(e).getText('UTF-8')
+                            text = text.replaceAll(/\r\n/, '\n').replaceAll(/(?m)^Automatic-Module-Name:.*\n?/, '')
+                            text = text.replaceAll(/\n+$/, '')
+                            text += "\nAutomatic-Module-Name: ${moduleName}\n"
+                            text = text.replaceAll(/\n/, '\r\n')
+                            bytes = text.getBytes('UTF-8')
+                        } else {
+                            bytes = zf.getInputStream(e).bytes
+                        }
+                        def ne = new java.util.zip.ZipEntry(e.name)
+                        zos.putNextEntry(ne)
+                        zos.write(bytes)
+                        zos.closeEntry()
+                    }
+                }
+            }
+        }
+    }
+}
+tasks.named('jarJar') {
+    dependsOn 'prepareSableJarJar'
+    // 本地文件依赖生成的 metadata 是哈希占位（group 为空、version=内容哈希），
+    // NeoForge 的 jar-in-jar 加载器按 version range 选择内嵌 jar，必须改成真实坐标。
+    doLast {
+        def realCoords = [
+            'sable-neoforge-1.21.1-2.0.7.jar'        : ['dev.ryanhcode.sable',        'sable-neoforge-1.21.1',   '2.0.7'],
+            'sable_player_ragdoll-1.21.1-0.8.1.jar'  : ['dev.leo.sable-player-ragdoll','sable_player_ragdoll',   '0.8.1'],
+            'IMBlocker-5.6.3-neoforge+1.20.6-1.21.8.jar': ['com.reserveword.imblocker', 'imblocker-neoforge',    '5.6.3'],
+        ]
+        [file("${buildDir}/tmp/jarJar/metadata.json"),
+         file("${buildDir}/generated/jarJar/META-INF/jarjar/metadata.json")].each { mf ->
+            if (!mf.exists()) return
+            def js = new groovy.json.JsonSlurper().parse(mf)
+            js.jars.each { j ->
+                def c = realCoords[j.path.tokenize('/').last()]
+                if (c != null) {
+                    j.identifier.group = c[0]
+                    j.identifier.artifact = c[1]
+                    j.version.artifactVersion = c[2]
+                    j.version.range = "[${c[2]},)"
+                }
+            }
+            mf.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(js))
+        }
+    }
+}
+
 dependencies {
     // GeckoLib 4.x (NeoForge 1.21.1)：BlockFront 枪械的 geo 模型与动画依赖它。
     // 用 jarJar 打进 jar（BlockFront 也是 jarjar 内嵌），玩家无需另外安装 GeckoLib。
@@ -42,6 +112,16 @@ dependencies {
     compileOnly 'dev.onvoid.webrtc:webrtc-java:0.14.0'
     webrtcBundle 'dev.onvoid.webrtc:webrtc-java:0.14.0'
     webrtcBundle 'dev.onvoid.webrtc:webrtc-java:0.14.0:windows-x86_64'
+    // Sable: Ragdolls（软依赖）：运行时由玩家安装，这里只作编译期 API；未安装时自动回退旧尸体系统。
+    // Sable: Ragdolls（布娃娃尸体系统）及其前置 Sable：直接 jarJar 内嵌，玩家无需单独安装。
+    // sable-neoforge 自身还内嵌了 sable_rapier / sable-companion-common / veil（见其 META-INF/jarjar）。
+    // 本地 jar 没有 Automatic-Module-Name，jarJar 会拒绝嵌入，因此由 prepareSableJarJar 生成补过清单的副本。
+    jarJar files(sableJarJarDir.get().file('sable-neoforge-1.21.1-2.0.7.jar'),
+            sableJarJarDir.get().file('sable_player_ragdoll-1.21.1-0.8.1.jar'),
+            sableJarJarDir.get().file('IMBlocker-5.6.3-neoforge+1.20.6-1.21.8.jar'))
+    compileOnly files('libs/sable/sable_player_ragdoll-1.21.1-0.8.1.jar',
+            'libs/sable/sable-neoforge-1.21.1-2.0.7.jar',
+            'libs/sable/sable-companion-common-1.21.1-1.6.0.jar')
 }
 
 tasks.named('jar').configure {

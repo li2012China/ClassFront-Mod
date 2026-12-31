@@ -116,7 +116,21 @@ public final class CorpseEvents {
     @SubscribeEvent
     public static void onRenderLiving(@NotNull RenderLivingEvent.Pre<?, ?> event) {
         Entity entity = event.getEntity();
+        // 只让「正在死亡」的实体给布娃娃让位。复活后的活人即使 ragdolled 集合里
+        // 还残留旧 UUID（如结算阶段尸体未消散），也必须正常渲染，否则总结屏左侧人物会消失。
+        if (!(entity instanceof LivingEntity living) || !living.isDeadOrDying()) {
+            return;
+        }
         if (MANAGER.hasCorpse(entity.getUUID())) {
+            event.setCanceled(true);
+            return;
+        }
+        // 已改用 Sable: Ragdolls：尸体由 Sable 的物理布娃娃渲染，原版垂死模型（躺倒/淡出）
+        // 不能再画一遍，否则同一名玩家/士兵会同时存在两具尸体。
+        if (living.isDeadOrDying()
+                && (entity instanceof net.minecraft.world.entity.player.Player
+                    || entity instanceof com.classfront.classfrontmod.entity.RecruitEntity)
+                && com.classfront.classfrontmod.server.corpse.SableCorpseSpawner.available()) {
             event.setCanceled(true);
         }
     }

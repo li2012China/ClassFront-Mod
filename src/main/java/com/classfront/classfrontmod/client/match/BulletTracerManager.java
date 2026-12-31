@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 /**
  * 客户端飞行子弹（曳光）管理器。
@@ -51,7 +52,15 @@ public final class BulletTracerManager {
 
     private static final Random RANDOM = new Random();
     private static final List<Tracer> ACTIVE = new ArrayList<>();
+    /**
+     * 子弹擦身提示强度（整体屏边红晕）。上限压得很低，且每个 tick 最多涨一小步、渲染时再按
+     * partialTick 插值 —— 否则混战时几十颗 AI 子弹同 tick 刷满、20Hz 锯齿衰减，整屏会疯狂闪红。
+     */
+    private static final float WHIZZ_MAX = 0.5F;
+    private static final float WHIZZ_ATTACK = 0.12F;
+    private static final float WHIZZ_DECAY = 0.03F;
     private static float whizzIntensity = 0.0F;
+    private static float prevWhizzIntensity = 0.0F;
 
     private BulletTracerManager() {
     }
@@ -61,15 +70,20 @@ public final class BulletTracerManager {
         return whizzIntensity;
     }
 
-    /** 收到服务端曳光包：逐条加入活动列表。 */
-    public static void onTracers(List<ClientboundTracerPacket.TracerData> tracers) {
+    /** 渲染用屏闪强度：在上一 tick 与当前 tick 之间线性插值，避免 20Hz 阶梯闪。 */
+    public static float whizzIntensity(float partialTick) {
+        return Mth.lerp(Mth.clamp(partialTick, 0.0F, 1.0F), prevWhizzIntensity, whizzIntensity);
+    }
+
+    /** 收到服务端曳光包：逐条加入活动列表。shooter 为射手 UUID（自己的子弹不触发呼啸）。 */
+    public static void onTracers(UUID shooter, List<ClientboundTracerPacket.TracerData> tracers) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
             return;
         }
         long now = mc.level.getGameTime();
         for (ClientboundTracerPacket.TracerData t : tracers) {
-            ACTIVE.add(new Tracer(t.origin(), t.end(), t.color(), now));
+            ACTIVE.add(new Tracer(t.origin(), t.end(), t.color(), now, shooter));
         }
     }
 
@@ -82,6 +96,8 @@ public final class BulletTracerManager {
         }
         LocalPlayer player = mc.player;
         long now = level.getGameTime();
+        prevWhizzIntensity = whizzIntensity;
+        boolean anyWhiz = false;
         Iterator<Tracer> it = ACTIVE.iterator();
         while (it.hasNext()) {
             Tracer t = it.next();
@@ -95,14 +111,16 @@ public final class BulletTracerManager {
                 it.remove();
                 continue;
             }
-            if (player != null && !t.whizzed) {
+            // 自己射出的子弹不触发呼啸 / 擦身屏闪（否则连发时耳边全是自己子弹的呼啸声）
+            boolean ownShot = player != null && t.shooter != null && t.shooter.equals(player.getUUID());
+            if (player != null && !t.whizzed && !ownShot) {
                 Vec3 hp = t.origin.add(t.dir.scale(head));
                 if (hp.distanceTo(player.getEyePosition()) <= WHIZZ_RADIUS
                         && hp.distanceTo(t.end) > WHIZZ_MIN_DIST_TO_END) {
                     t.whizzed = true;
-                    whizzIntensity = Math.min(1.0F, whizzIntensity + 0.6F);
-                    // ★ 子弹擦身：微弱命中闪烁（+0.05）
-                    ClientHealthTracker.hitFlash = Math.min(1.0F, ClientHealthTracker.hitFlash + 0.05F);
+                    anyWhiz = true;
+                    // 只做很小的屏边提示，且绝不叠层驱动「受伤闪红」（hitFlash 只留给真正中弹）：
+                    // 否则 AI 混战时每颗掠过附近的子弹都会给全屏红色叠层加分，屏幕会疯狂闪烁。
                     if (RANDOM.nextFloat() < WHIZZ_SOUND_CHANCE) {
                         SoundEvent ev = GunSounds.bulletPass();
                         if (ev != null) {
@@ -113,7 +131,10 @@ public final class BulletTracerManager {
                 }
             }
         }
-        whizzIntensity = Math.max(0.0F, whizzIntensity - 0.05F);
+        whizzIntensity = Math.max(0.0F, whizzIntensity - WHIZZ_DECAY);
+        if (anyWhiz) {
+            whizzIntensity = Math.min(WHIZZ_MAX, whizzIntensity + WHIZZ_ATTACK);
+        }
     }
 
     /** 世界空间渲染：在 AFTER_ENTITIES 阶段画发光折线。 */
@@ -177,15 +198,17 @@ public final class BulletTracerManager {
         final Vec3 end;
         final int color;
         final long spawnTick;
+        final UUID shooter;
         boolean whizzed = false;
 
-        Tracer(Vec3 origin, Vec3 end, int color, long spawnTick) {
+        Tracer(Vec3 origin, Vec3 end, int color, long spawnTick, UUID shooter) {
             this.origin = origin;
             this.end = end;
             this.dir = end.subtract(origin).normalize();
             this.length = origin.distanceTo(end);
             this.color = color;
             this.spawnTick = spawnTick;
+            this.shooter = shooter;
         }
     }
 }

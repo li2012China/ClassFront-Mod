@@ -90,6 +90,12 @@ public final class GrenadeClientInput {
         if (GrenadeItem.isPrimed(stack) != primed) {
             GrenadeItem.setPrimed(stack, primed);
         }
+        // 右键用来拖动倒地队友：优先于投掷物，不捏雷也不投
+        if (com.classfront.classfrontmod.client.match.DownedClientInput.wantsDrag(mc)) {
+            rightHeld = false;
+            GrenadeCooking.reset();
+            return;
+        }
         boolean down = mc.options.keyUse.isDown() || rightButtonDown(mc);
         if (down && !rightHeld) {
             // 按下沿：可烹饪的雷进入烹饪；绷带 / 弹药箱 / 地雷不能捏，直接扔

@@ -1,0 +1,19 @@
+{
+  "anims": [
+    "fire",
+    "idle",
+    "reload",
+    "reload_start",
+    "reload_stop"
+  ],
+  "dryFireAnimation": false,
+  "reload": {
+    "type": "dynamic",
+    "start": 1.5,
+    "perRound": 1.65,
+    "end": 0.5,
+    "roundsPerInsert": 1,
+    "numberedInserts": false,
+    "unloads": false
+  }
+}

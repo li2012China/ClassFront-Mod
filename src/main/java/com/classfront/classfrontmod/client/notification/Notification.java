@@ -83,6 +83,8 @@ public final class Notification {
 
     /** 参与重试插值的当前 Y（float），由管理器在 layout 前给出目标值。 */
     private float animY = Float.NaN;
+    /** 上一 tick 的 animY：渲染端用 partialTick 插值，否则 20Hz 的整数像素跳动会有明显卡顿。 */
+    private float prevAnimY = Float.NaN;
     private int targetY;
 
     private Notification(Builder builder) {
@@ -133,6 +135,7 @@ public final class Notification {
             this.state = State.REMOVED;
         }
         if (!Float.isNaN(this.animY)) {
+            this.prevAnimY = this.animY;
             this.animY += (this.targetY - this.animY) * Y_LERP;
         }
     }
@@ -187,6 +190,7 @@ public final class Notification {
         this.targetY = targetY;
         if (Float.isNaN(this.animY)) {
             this.animY = targetY;
+            this.prevAnimY = targetY;
         }
         if (!this.measured) {
             this.measure(font);
@@ -318,6 +322,15 @@ public final class Notification {
 
     public int top() {
         return Math.round(Float.isNaN(this.animY) ? this.targetY : this.animY);
+    }
+
+    /** 渲染用的亚像素 top（上一 tick → 当前 tick 按 partialTick 插值），见 {@link NotificationRenderer}。 */
+    float top(float partialTick) {
+        if (Float.isNaN(this.animY)) {
+            return this.targetY;
+        }
+        float prev = Float.isNaN(this.prevAnimY) ? this.animY : this.prevAnimY;
+        return Mth.lerp(Mth.clamp(partialTick, 0.0F, 1.0F), prev, this.animY);
     }
 
     public int left() {

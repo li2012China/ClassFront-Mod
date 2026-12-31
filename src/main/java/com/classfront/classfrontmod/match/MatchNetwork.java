@@ -42,6 +42,18 @@ public final class MatchNetwork {
                 .playToClient(EntitySoundPacket.TYPE, EntitySoundPacket.STREAM_CODEC,
                         (packet, ctx) -> ctx.enqueueWork(() ->
                                 com.classfront.classfrontmod.client.match.ClientMatchHandler.onEntitySound(packet)))
+                // 倒地（DBNO）状态快照：所有倒地者的倒地血、挣扎倒计时、救援进度、拖动者
+                .playToClient(ClientboundDownedStatePacket.TYPE, ClientboundDownedStatePacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.match.DownedClientState.onPacket(packet)))
+                // 倒地交互：按住救援 (/F) / 按住拖动 (右键) 的按下与松开
+                .playToServer(ServerboundDownedActionPacket.TYPE, ServerboundDownedActionPacket.STREAM_CODEC,
+                        (packet, ctx) -> {
+                            if (ctx.player() instanceof ServerPlayer sp) {
+                                ctx.enqueueWork(() -> DownedManager.get().handlePlayerAction(
+                                        sp, packet.action(), packet.active(), packet.target()));
+                            }
+                        })
                 // 选兵种 / 换队：客户端只发意图，裁决全在服务端
                 .playToServer(ServerboundClassChangePacket.TYPE, ServerboundClassChangePacket.STREAM_CODEC,
                         (packet, ctx) -> {
@@ -86,7 +98,47 @@ public final class MatchNetwork {
                             if (ctx.player() instanceof ServerPlayer sp) {
                                 ctx.enqueueWork(() -> MatchManager.get().handleCallout(sp, packet));
                             }
-                        });
+                        })
+                // 每存档语音设置：服务端 → 客户端同步
+                .playToClient(ClientboundVoiceSettingsPacket.TYPE, ClientboundVoiceSettingsPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.voice.VoiceSettingsClient.onPacket(packet)))
+                // 每存档语音设置：客户端 GUI 保存 → 服务端落盘并广播
+                .playToServer(ServerboundVoiceSettingsPacket.TYPE, ServerboundVoiceSettingsPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                VoiceSettingsManager.get().update(new VoiceSettings(
+                                        packet.voicePackA(), packet.rallyAudioA(), packet.rallySubtitleA(),
+                                        packet.voicePackB(), packet.rallyAudioB(), packet.rallySubtitleB(),
+                                        packet.voiceVolume(), packet.rallyVolume()))))
+                // 准备阶段战前动员语音 + 字幕
+                .playToClient(ClientboundRallyPacket.TYPE, ClientboundRallyPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.voice.RallyClientState.onPacket(packet)))
+                // 准备阶段过场运镜（路径点 / 地图名 + 收场）
+                .playToClient(ClientboundWarmupCinematicPacket.TYPE, ClientboundWarmupCinematicPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.match.WarmupCinematic.onPacket(packet)))
+                // 彻底死亡镜头：从尸体抬升俯视战场，再飞到出生点
+                .playToClient(ClientboundDeathCamPacket.TYPE, ClientboundDeathCamPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.match.DeathCinematic.start(packet)))
+                // 语音设置界面（只能由 OP 指令 /classfront voice 触发打开）
+                .playToClient(ClientboundOpenVoiceScreenPacket.TYPE, ClientboundOpenVoiceScreenPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.voice.VoiceSettingsClient.openScreen()))
+                // 每存档阵营名称/颜色：同步
+                .playToClient(ClientboundTeamSettingsPacket.TYPE, ClientboundTeamSettingsPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.match.TeamSettingsClient.onPacket(packet)))
+                // 每存档阵营名称/颜色：保存
+                .playToServer(ServerboundTeamSettingsPacket.TYPE, ServerboundTeamSettingsPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                TeamSettingsManager.get().update(new TeamSettings(
+                                        packet.nameA(), packet.colorA(), packet.nameB(), packet.colorB()))))
+                // 阵营设置界面（只能由 OP 指令 /classfront teams 触发打开）
+                .playToClient(ClientboundOpenTeamScreenPacket.TYPE, ClientboundOpenTeamScreenPacket.STREAM_CODEC,
+                        (packet, ctx) -> ctx.enqueueWork(() ->
+                                com.classfront.classfrontmod.client.match.TeamSettingsClient.openScreen()));
     }
 
     public static void sendTo(ServerPlayer player, CustomPacketPayload payload) {

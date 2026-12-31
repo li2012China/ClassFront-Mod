@@ -66,6 +66,19 @@ public final class BotVoiceSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SHARED_WARCRY_CROWD = reg("team.shared.warcry.crowd");
     public static final DeferredHolder<SoundEvent, SoundEvent> SHARED_WHISTLE = reg("team.shared.whistle");
 
+    // ---- 内置语音包的独立事件（每存档强制指定语音包时用，不受资源包启用状态影响）----
+    /** 空事件：语音包设为「关闭」时路由到这里静默。 */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SILENT = reg("voice.silent");
+    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> PACK_EVENTS = new HashMap<>();
+
+    static {
+        for (String pack : new String[]{"gb", "us"}) {
+            for (String type : new String[]{"go", "grenade", "hurt", "reloading", "spotted", "taunt", "intro"}) {
+                PACK_EVENTS.put(pack + "." + type, reg("voice." + pack + "." + type));
+            }
+        }
+    }
+
     private BotVoiceSounds() {
     }
 

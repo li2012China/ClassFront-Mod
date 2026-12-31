@@ -113,6 +113,7 @@ public final class MatchManager {
     public void unbind() {
         if (this.level != null) {
             saveMap();
+            com.classfront.classfrontmod.server.corpse.SableCorpseSpawner.clearAll(this.level);
         }
         resetState();
         this.level = null;
@@ -126,9 +127,12 @@ public final class MatchManager {
      * 而本类只有一个实例，跨存档复用时必须显式归零。</p>
      */
     private void resetState() {
+        DownedManager.get().resetAll();
         mode.abort();
         mode.getCapturePoints().clear();
         mode.getAmmoPoints().clear();
+        mode.getCinematicPoints().clear();
+        mode.setMapName("");
         mode.players().reset();
         mode.players().teams().forEach(team -> {
             team.clearSpawns();
@@ -201,6 +205,7 @@ public final class MatchManager {
     public void stopMatch() {
         if (level != null) {
             BotSpawner.clear(level);
+            com.classfront.classfrontmod.server.corpse.SableCorpseSpawner.clearAll(level);
         }
         restoreGameRules();
         mode.resetPoints();
@@ -216,6 +221,7 @@ public final class MatchManager {
     public void endMatch() {
         if (level != null) {
             BotSpawner.clear(level);
+            com.classfront.classfrontmod.server.corpse.SableCorpseSpawner.clearAll(level);
         }
         restoreGameRules();
         mode.resetPoints();
@@ -261,8 +267,14 @@ public final class MatchManager {
                 //   目标不是旁观时才走 setCamera + onUpdateAbilities；玩家已经是冒险模式时
                 //   这条路根本不执行 → 隐身标记残留，整局都是透明的（玩家反馈「有时会隐身」）。
                 //   这里每 tick 兜底清一次（BlockFront 的 pZ.a 也是在准备玩家时显式清）。
+                //   ★ 例外：倒地（Sable 布娃娃）期间玩家必须保持隐身 —— Sable 的客户端/服务端
+                //   隐藏判定（缩小判定箱、禁止被拾取/攻击）都依赖 "隐身 + 骑着 RagdollSeatEntity"，
+                //   强行清掉隐身会让玩家实体恢复成可被自己射线选中的大判定箱，狂按左键就可能
+                //   「攻击自己」被服务端踢出（试图攻击无效实体）。
                 if (!player.isSpectator() && player.isInvisible()
-                        && !player.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)) {
+                        && !player.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)
+                        && !DownedManager.get().isDowned(player)
+                        && !com.classfront.classfrontmod.server.corpse.SableDownedRagdoll.isRagdolled(player)) {
                     player.setInvisible(false);
                 }
                 // 副手槽对玩家禁用：有东西就退背包（拦住物品栏拖拽 / 拾取 / 命令这些客户端拦不住的路径）
@@ -298,6 +310,7 @@ public final class MatchManager {
      * 世界出生点/床上冒出来，再被拉走 —— 表现为「没重生在阵营重生点」。</p>
      */
     public void onPlayerRespawn(ServerPlayer player) {
+        DownedManager.get().resetPlayer(player);
         if (mode.running() && !player.isSpectator()) {
             mode.preparePlayer(player);
             forceSync = true;
@@ -591,6 +604,10 @@ public final class MatchManager {
         }
         MatchTeam team = mode.players().ensureAssigned(player);
         if (mode.running()) {
+            // 热身中途进来的玩家：先发过场运镜（preparePlayer 可能触发兵种选择屏，客户端会推迟到过场结束）
+            if (mode.inWarmup()) {
+                mode.sendWarmupCinematic(player);
+            }
             // 装备与出生点在 tick 里统一处理（这里只保证分队与提示立刻生效）
             mode.preparePlayer(player);
             mode.playIntro(player);
@@ -600,6 +617,7 @@ public final class MatchManager {
     }
 
     public void onPlayerLeave(ServerPlayer player) {
+        DownedManager.get().resetPlayer(player);
         mode.restorePlayer(player);
         if (!mode.running()) {
             mode.players().removePlayer(player.getUUID());

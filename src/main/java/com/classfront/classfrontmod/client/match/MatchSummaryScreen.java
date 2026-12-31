@@ -43,6 +43,8 @@ public final class MatchSummaryScreen extends Screen {
 
     /** 开场时记住玩家原本主手物品，关屏还原（避免污染真实背包）。 */
     private ItemStack savedMainHand = ItemStack.EMPTY;
+    /** 原本主手可能为空，单独记标记才能把空手也还原回去。 */
+    private boolean hasSavedMainHand;
     /** 角色展示缓慢转动的角（弧度），让持枪侧来回可见。 */
     private float spin;
     /** 兜底自关帧计数（极端情况下阶段包没收到的保险）。 */
@@ -66,6 +68,7 @@ public final class MatchSummaryScreen extends Screen {
             var holder = ModGuns.GUNS.get(gunId);
             if (holder != null) {
                 savedMainHand = player.getMainHandItem().copy();
+                hasSavedMainHand = true;
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(holder.value()));
             }
         }
@@ -79,9 +82,10 @@ public final class MatchSummaryScreen extends Screen {
     public void onClose() {
         // 还原主手物品，免得残留最佳枪模型
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player != null && !savedMainHand.isEmpty()) {
+        if (player != null && hasSavedMainHand) {
             player.setItemInHand(InteractionHand.MAIN_HAND, savedMainHand);
             savedMainHand = ItemStack.EMPTY;
+            hasSavedMainHand = false;
         }
         super.onClose();
     }
@@ -104,10 +108,11 @@ public final class MatchSummaryScreen extends Screen {
             Minecraft.getInstance().setScreen(null);
             return;
         }
-        // 驱动走路动画：让腿/臂摆动（手臂随后被端枪姿势覆盖）
+        // 驱动平缓的走路动画：speed 同时决定摆幅与每帧相位增量，0.35F/0.6F 会导致相位飞速推进，
+        // 这里降到 0.09F 并放缓收敛，让角色以自然的慢步展示持枪姿势。
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
-            player.walkAnimation.update(0.35F, 0.6F);
+            player.walkAnimation.update(0.09F, 0.12F);
         }
         this.spin += 0.012F;
 
@@ -166,7 +171,11 @@ public final class MatchSummaryScreen extends Screen {
     }
 
     private void drawStatsGrid(GuiGraphics gui, int x, int y, int w, int h) {
-        String[] labels = {"K/D", "击杀", "助攻", "死亡", "队伍分数", "子弹"};
+        String[] labelKeys = {
+                "classfrontmod.summary.stat.kd", "classfrontmod.summary.stat.kills",
+                "classfrontmod.summary.stat.assists", "classfrontmod.summary.stat.deaths",
+                "classfrontmod.summary.stat.score", "classfrontmod.summary.stat.bullets"
+        };
         String[] values = {
                 kdText(), String.valueOf(kills), String.valueOf(assists),
                 String.valueOf(deaths), String.valueOf(score), String.valueOf(bullets)
@@ -181,7 +190,7 @@ public final class MatchSummaryScreen extends Screen {
             drawBorder(gui, cellX + m, cellY + m, cw - 2 * m, ch - 2 * m, 0x18FFFFFF);
             int cellCx = cellX + cw / 2;
             // 标签（上）
-            gui.drawCenteredString(this.font, Component.literal(labels[i]),
+            gui.drawCenteredString(this.font, Component.translatable(labelKeys[i]),
                     cellCx, cellY + (int) (ch * 0.24), SUBTEXT);
             // 数字（放大，下）
             String val = values[i];

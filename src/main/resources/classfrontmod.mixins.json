@@ -14,7 +14,14 @@
     "PlayerRendererCorpseMixin",
     "LevelBlockChangeMixin",
     "PlayerModelGunPoseMixin",
-    "PlayerModelSleevesAccessor"
+    "PlayerModelSleevesAccessor",
+    "BotRagdollSkinMixin",
+    "RagdollBloodMixin",
+    "SoundEngineVolumeMixin",
+    "ScreenMatchPauseMixin",
+    "SoundManagerPauseMixin",
+    "DeathCinematicCameraMixin",
+    "DeathCamGameRendererMixin"
   ],
   "server": [],
   "injectors": {

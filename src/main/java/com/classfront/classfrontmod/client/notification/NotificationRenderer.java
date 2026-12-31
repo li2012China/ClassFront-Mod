@@ -41,7 +41,10 @@ public final class NotificationRenderer {
     public static void render(Minecraft client, GuiGraphics gfx, Font font, Notification notice, float partialTick, boolean hovered) {
         PoseStack pose = gfx.pose();
         pose.pushPose();
-        pose.translate(notice.slideOffset(partialTick), 0.0F, 0.0F);
+        // top() 是整数像素、每 tick 才更新一次；这里补上 tick 内插值的亚像素偏移，
+        // 否则多条通知互相挤压时整块面板会以 20Hz 整数像素跳动（明显卡顿）。
+        float subY = notice.top(partialTick) - notice.top();
+        pose.translate(notice.slideOffset(partialTick), subY, 0.0F);
 
         int width = Notification.WIDTH;
         int height = notice.height();

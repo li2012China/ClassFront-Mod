@@ -56,6 +56,8 @@ public class ClientEvents {
                     com.classfront.classfrontmod.block.ModBlocks.WOOD_WINDOW_DOOR.get(), rt);
         });
         NliClient.init();
+        // 倒地布娃娃相机：强制 Sable 走「第一人称绑在头部」而不是默认的拉远相机
+        com.classfront.classfrontmod.client.match.SableClientConfig.forceFirstPersonRagdollCamera();
         // NliClient 把实例名来源设成窗口标题钩子；这里换成我们自己的"玩家实时状态"命名。
         // 必须在 NliClient.init() 之后调用，因为它俩写的是同一个 supplier。
         PresenceNameSync.install();
@@ -74,6 +76,16 @@ public class ClientEvents {
     public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(com.classfront.classfrontmod.particle.ModParticleTypes.MUZZLE_FLASH.get(),
                 com.classfront.classfrontmod.client.particle.MuzzleFlashParticle.Provider::new);
+    }
+
+    /** 玩家模型（默认/纤细）追加中枪血渍叠层。 */
+    @SubscribeEvent
+    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        for (net.minecraft.client.resources.PlayerSkin.Model model : event.getSkins()) {
+            if (event.getSkin(model) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) {
+                pr.addLayer(new com.classfront.classfrontmod.client.blood.BloodRenderLayer<>(pr));
+            }
+        }
     }
 
     @SubscribeEvent
@@ -139,5 +151,24 @@ public class ClientEvents {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR,
                 ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "match_hud"),
                 com.classfront.classfrontmod.client.match.DominationHud::render);
+        // 倒地（DBNO）界面：挣扎倒计时 / 5 点倒地血 / 救援进度 / 附近队友的救援与拖动提示
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR,
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "downed_hud"),
+                com.classfront.classfrontmod.client.hud.DownedHud::render);
+        // 死亡镜头转场黑幕（重生/交还相机时遮住区块装载与视角切换）
+        event.registerAbove(
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "downed_hud"),
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "death_fade"),
+                com.classfront.classfrontmod.client.match.DeathCinematic::renderFade);
+        // 淘汰者卡片（死亡转场）：画在死亡黑幕之上，转场结束前一直可见
+        event.registerAbove(
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "death_fade"),
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "death_card"),
+                com.classfront.classfrontmod.client.match.DeathCardRenderer::render);
+        // 准备阶段过场运镜：电影黑边 + 地图名主标题 + 「占领」副标题
+        event.registerAbove(
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "death_card"),
+                ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "warmup_cinematic"),
+                com.classfront.classfrontmod.client.match.WarmupCinematic::renderOverlay);
     }
 }

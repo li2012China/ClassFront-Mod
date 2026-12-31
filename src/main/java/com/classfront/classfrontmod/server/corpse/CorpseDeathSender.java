@@ -11,6 +11,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
@@ -40,10 +41,26 @@ public final class CorpseDeathSender {
     private CorpseDeathSender() {
     }
 
-    @SubscribeEvent
+    /**
+     * ★ 优先级 LOWEST：必须排在 {@code MatchEvents.onLivingDeath}（HIGHEST，决定「进入倒地」还是「真死」）之后。
+     * 否则单位首次被打到 0 血、进入倒地的那一瞬间就会先生成一具尸体，之后彻底死亡再留一具 → 两具卡在一起。
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(@NotNull LivingDeathEvent event) {
+        // 死亡事件被取消（例如进入「倒地」而不是真死）：不生成任何尸体
+        if (event.isCanceled()) {
+            return;
+        }
         LivingEntity dead = event.getEntity();
         if (!(dead.level() instanceof ServerLevel serverLevel) || dead.level().isClientSide) {
+            return;
+        }
+        // 兜底：仍处于倒地状态的单位（正在切倒地 / 被处决前）绝不生成尸体
+        if (com.classfront.classfrontmod.match.DownedManager.get().isDowned(dead)) {
+            return;
+        }
+        // 倒地彻底死亡时，布娃娃已经由 SableDownedRagdoll.detach 转成无人尸体，别再生成第二具
+        if (SableCorpseSpawner.consumeSkip(dead.getUUID())) {
             return;
         }
         DamageSource source = event.getSource();
@@ -52,9 +69,16 @@ public final class CorpseDeathSender {
         boolean explosive = type.is(DamageTypeTags.IS_EXPLOSION);
         boolean burned = type.is(DamageTypeTags.IS_FIRE) || dead.isOnFire();
         boolean bleeding = !burned && !explosive;
+        Vector3f impulse = impulse(source, dead, explosive);
+        // 优先交给 Sable: Ragdolls 的服务端物理布娃娃（玩家与 AI 士兵都支持）。
+        // 装上 Sable 之后旧的「客户端各自模拟」尸体包不再发送，避免出现两具尸体。
+        if (SableCorpseSpawner.spawnCorpse(dead,
+                new Vec3(impulse.x, impulse.y, impulse.z).add(dead.getDeltaMovement()))) {
+            return;
+        }
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(dead,
                 new ClientboundRagdollPacket(dead.getId(),
-                        new RagdollSetup(bleeding, burned, explosive, impulse(source, dead, explosive))));
+                        new RagdollSetup(bleeding, burned, explosive, impulse)));
     }
 
     /** 从伤害来源推算击杀方向上的冲量。 */

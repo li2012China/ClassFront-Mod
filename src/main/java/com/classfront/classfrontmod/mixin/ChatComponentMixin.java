@@ -1,6 +1,7 @@
 package com.classfront.classfrontmod.mixin;
 
 import com.classfront.classfrontmod.friends.presence.E4mcDomainTracker;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,6 +24,15 @@ public class ChatComponentMixin {
     public void classfront$onAddMessage(Component message, CallbackInfo ci) {
         if (message != null) {
             E4mcDomainTracker.note(message.getString());
+        }
+    }
+
+    /** 准备阶段过场运镜期间隐藏聊天栏（消息照常记录，只是不画出来）。 */
+    @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIIZ)V", at = @At("HEAD"), cancellable = true)
+    private void classfront$hideDuringCinematic(GuiGraphics gfx, int mouseX, int mouseY, int tickCount,
+                                               boolean focused, CallbackInfo ci) {
+        if (com.classfront.classfrontmod.client.match.WarmupCinematic.overlayActive()) {
+            ci.cancel();
         }
     }
 }

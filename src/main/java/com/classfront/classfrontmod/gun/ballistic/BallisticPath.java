@@ -131,11 +131,31 @@ public final class BallisticPath {
     private void scanEntities(Vec3 start, Vec3 end) {
         double stepLen = end.distanceTo(start);
         AABB search = AABB.ofSize(start, 1, 4, 1).expandTowards(dir.scale(stepLen));
+        List<Entity> candidates = new ArrayList<>();
         for (Entity e : level.getEntities(shooter, search, ent -> ent != shooter && ent.isAlive())) {
+            candidates.add(e);
+        }
+        // 倒地玩家被 Sable 藏进子世界 plot 坐标，主世界 AABB 查询找不到，按布娃娃世界命中盒补进来
+        if (!level.isClientSide && level instanceof net.minecraft.server.level.ServerLevel sl) {
+            for (LivingEntity le : com.classfront.classfrontmod.match.DownedManager.get().downedInBox(sl, search)) {
+                if (le != shooter && !candidates.contains(le)) {
+                    candidates.add(le);
+                }
+            }
+        }
+        for (Entity e : candidates) {
             if (hitEntityIds.contains(e.getId())) {
                 continue;
             }
-            AABB bb = boxProvider == null ? e.getBoundingBox() : boxProvider.apply(e);
+            AABB bb;
+            if (!level.isClientSide && e instanceof LivingEntity le
+                    && com.classfront.classfrontmod.match.DownedManager.get().isDowned(le)) {
+                // 倒地玩家的实体被 Sable 藏进子世界 plot 坐标（0.01 格盒子），
+                // 命中盒必须用布娃娃躯干的世界坐标另算，否则子弹永远打不到倒地者。
+                bb = com.classfront.classfrontmod.match.DownedManager.get().hitBox(le);
+            } else {
+                bb = boxProvider == null ? e.getBoundingBox() : boxProvider.apply(e);
+            }
             double h = bb.getYsize();
             double headH = Math.min(0.5, h * 0.25);
             AABB body = new AABB(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY - headH, bb.maxZ);

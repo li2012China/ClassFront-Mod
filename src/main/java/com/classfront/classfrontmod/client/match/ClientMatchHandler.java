@@ -2,6 +2,7 @@ package com.classfront.classfrontmod.client.match;
 
 import com.classfront.classfrontmod.client.BotVoiceSettings;
 import com.classfront.classfrontmod.client.audio.BotVoiceSound;
+import com.classfront.classfrontmod.client.corpse.CorpseManager;
 import com.classfront.classfrontmod.client.audio.StaticBotVoiceSound;
 import com.classfront.classfrontmod.entity.RecruitEntity;
 import com.classfront.classfrontmod.match.ClientboundMatchEventPacket;
@@ -43,14 +44,20 @@ public final class ClientMatchHandler {
         DominationClientState.acceptEvent(packet);
     }
 
-    /** 服务端说「该选兵种了」→ 弹兵种选择屏。 */
+    /** 服务端说「该选兵种了」→ 弹兵种选择屏（过场运镜期间先推迟，过场结束再弹）。 */
     public static void onOpenClass(ClientboundOpenClassPacket packet) {
+        if (WarmupCinematic.blocksScreen()) {
+            ClassSelectState.defer(packet);
+            return;
+        }
         ClassSelectState.open(packet);
     }
 
     /** 服务端发来每局总结 → 锁视角弹结束屏。 */
     public static void onSummary(ClientboundMatchSummaryPacket packet) {
         Minecraft mc = Minecraft.getInstance();
+        // 结算阶段清掉残留尸体（含 ragdolled 记录），避免活着的玩家被旧尸体标记挡住渲染。
+        CorpseManager.instance().clearCorpses();
         // onSummary 已在主线程（enqueueWork），直接开屏即可。
         mc.setScreen(new MatchSummaryScreen(packet));
     }
@@ -75,10 +82,13 @@ public final class ClientMatchHandler {
             return;
         }
         SoundManager sm = mc.getSoundManager();
+        // 本模组独立的「语音音量」倍率（0% ~ 150%）
+        float volume = com.classfront.classfrontmod.match.VoiceSettings.sanitizeVolume(
+                pkt.volume() * com.classfront.classfrontmod.client.voice.VoiceSettingsClient.voiceVolume());
         boolean far = mc.player != null && e.distanceToSqr(mc.player) >= 256.0D; // 16 格
         if (pkt.allowFar() && far) {
             // 远：静态坐标音效
-            StaticBotVoiceSound s = new StaticBotVoiceSound(event, pkt.source(), pkt.volume(),
+            StaticBotVoiceSound s = new StaticBotVoiceSound(event, pkt.source(), volume,
                     pkt.pitch(), SoundInstance.createUnseededRandom(), e.getX(), e.getY(), e.getZ());
             if (e instanceof RecruitEntity bot) {
                 if (pkt.cutPrevious()) {
@@ -90,7 +100,7 @@ public final class ClientMatchHandler {
         } else {
             // 近：跟随实体音效（声音跟着 AI 跑）
             BotVoiceSound s = new BotVoiceSound(e, event, pkt.source(), pkt.pitch(),
-                    pkt.volume(), pkt.persistAfterDeath());
+                    volume, pkt.persistAfterDeath());
             if (e instanceof RecruitEntity bot) {
                 if (pkt.cutPrevious()) {
                     stopCurrentVoice(bot.getId());

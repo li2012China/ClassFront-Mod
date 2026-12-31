@@ -26,6 +26,14 @@ public record EntitySoundPacket(
         int flags
 ) implements CustomPacketPayload {
 
+    /**
+     * 按当前存档的语音资源包设置路由阵营语音事件（默认/英/美/关闭），见
+     * {@link com.classfront.classfrontmod.match.voices.VoiceRouter}。
+     */
+    public EntitySoundPacket {
+        soundId = com.classfront.classfrontmod.match.voices.VoiceRouter.route(soundId);
+    }
+
     public static final ResourceLocation TYPE_ID =
             ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "entity_sound");
     public static final Type<EntitySoundPacket> TYPE = new Type<>(TYPE_ID);

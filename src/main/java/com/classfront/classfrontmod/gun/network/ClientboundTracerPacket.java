@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * 服务端 → 客户端：把一次射击的弹道折线（起点 + 终点 + 颜色）广播给附近玩家，
@@ -17,7 +18,7 @@ import java.util.List;
  *
  * <p>一发霰弹有多颗弹丸，所以一个包可携带多条曳光，避免每颗弹丸一个网络包。</p>
  */
-public record ClientboundTracerPacket(List<TracerData> tracers) implements CustomPacketPayload {
+public record ClientboundTracerPacket(UUID shooter, List<TracerData> tracers) implements CustomPacketPayload {
 
     public static final Type<ClientboundTracerPacket> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(ClassFrontMod.MODID, "tracer"));
@@ -25,6 +26,7 @@ public record ClientboundTracerPacket(List<TracerData> tracers) implements Custo
     public static final StreamCodec<FriendlyByteBuf, ClientboundTracerPacket> STREAM_CODEC =
             StreamCodec.of(
                     (buf, p) -> {
+                        buf.writeUUID(p.shooter);
                         buf.writeVarInt(p.tracers.size());
                         for (TracerData t : p.tracers) {
                             buf.writeVec3(t.origin());
@@ -33,12 +35,13 @@ public record ClientboundTracerPacket(List<TracerData> tracers) implements Custo
                         }
                     },
                     buf -> {
+                        UUID shooter = buf.readUUID();
                         int n = buf.readVarInt();
                         List<TracerData> list = new ArrayList<>(n);
                         for (int i = 0; i < n; i++) {
                             list.add(new TracerData(buf.readVec3(), buf.readVec3(), buf.readInt()));
                         }
-                        return new ClientboundTracerPacket(list);
+                        return new ClientboundTracerPacket(shooter, list);
                     });
 
     @Override

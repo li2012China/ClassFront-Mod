@@ -270,17 +270,41 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile implements Item
                 ? level.damageSources().explosion(owner, owner)
                 : level.damageSources().explosion(this, null);
         MatchTeam mine = teamOf(owner);
-        for (LivingEntity victim : entitiesInRadius(level, radius)) {
+        for (LivingEntity victim : explosionVictims(level, radius)) {
             MatchTeam other = teamOf(victim);
             if (mine != null && mine.equals(other) && !victim.equals(owner)) {
                 continue;   // 友军免伤（自己扔的雷炸自己照算）
             }
-            double dist = victim.distanceTo(this);
+            double dist = distToVictim(victim);
             float damage = (float) (maxDamage * (1.0 - dist / (radius * 1.25)));
             if (damage >= 1.0F) {
+                // 倒地者 / 倒地的布娃娃：先按爆炸力度把人崩走 / 崩飞，再结算伤害
+                com.classfront.classfrontmod.match.DownedManager.get().knock(victim, position(), damage * 0.28D);
                 victim.hurt(source, damage);
             }
         }
+    }
+
+    /** 爆炸波及名单：普通实体的 AABB 查询 + 倒地玩家（布娃娃在子世界坐标）按世界坐标补查。 */
+    private List<LivingEntity> explosionVictims(Level level, double radius) {
+        List<LivingEntity> victims = new ArrayList<>(entitiesInRadius(level, radius));
+        if (level instanceof ServerLevel sl) {
+            for (LivingEntity downed : com.classfront.classfrontmod.match.DownedManager.get()
+                    .downedPlayersInRadius(sl, position(), radius)) {
+                if (!victims.contains(downed)) {
+                    victims.add(downed);
+                }
+            }
+        }
+        return victims;
+    }
+
+    /** 到受害者的距离：倒地玩家的实体坐标在子世界，必须用布娃娃世界坐标。 */
+    private double distToVictim(LivingEntity victim) {
+        if (com.classfront.classfrontmod.match.DownedManager.get().isDowned(victim)) {
+            return com.classfront.classfrontmod.match.DownedManager.get().worldPos(victim).distanceTo(position());
+        }
+        return victim.distanceTo(this);
     }
 
     /** 燃烧瓶：范围伤害小一点，但会把人点着。 */
@@ -292,13 +316,14 @@ public class ThrownGrenadeEntity extends ThrowableItemProjectile implements Item
                 ? level.damageSources().explosion(owner, owner)
                 : level.damageSources().explosion(this, null);
         MatchTeam mine = teamOf(owner);
-        for (LivingEntity victim : entitiesInRadius(level, radius)) {
-            double dist = victim.distanceTo(this);
+        for (LivingEntity victim : explosionVictims(level, radius)) {
+            double dist = distToVictim(victim);
             if (mine != null && mine.equals(teamOf(victim)) && !victim.equals(owner)) {
                 continue;
             }
             float damage = (float) (7.0F * (1.0 - dist / (radius * 1.25)));
             if (damage >= 1.0F) {
+                com.classfront.classfrontmod.match.DownedManager.get().knock(victim, position(), damage * 0.28D);
                 victim.hurt(source, damage);
             }
             victim.setRemainingFireTicks(5 * 20);

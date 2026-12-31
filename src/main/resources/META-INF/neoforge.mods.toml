@@ -42,3 +42,18 @@ type="optional"
 versionRange="[1.4.10,)"
 ordering="AFTER"
 side="BOTH"
+
+# Sable: Ragdolls —— 尸体系统（可选）：装了就用 Sable 布娃娃，没装回退本模组旧布娃娃。
+[[dependencies.classfrontmod]]
+modId="sable_player_ragdoll"
+type="optional"
+versionRange="[0.8.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.classfrontmod]]
+modId="sable"
+type="optional"
+versionRange="[1.1.0,)"
+ordering="AFTER"
+side="BOTH"

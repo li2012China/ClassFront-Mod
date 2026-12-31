@@ -6,6 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -161,7 +162,11 @@ public final class UpdateScreen extends Screen {
                 gfx.drawCenteredString(font, progress, this.width / 2, barY + BAR_H + 4, 0xFFAAAAAA);
             }
         }
-        super.render(gfx, mouseX, mouseY, partialTick);
+        // 不能调 super.render()：1.21.1 的 Screen.render 会再调一次 renderBackground()，
+        // 把上面刚画的面板与文字整体盖暗（像压在了背景后面）。这里只补画控件。
+        for (Renderable renderable : this.renderables) {
+            renderable.render(gfx, mouseX, mouseY, partialTick);
+        }
     }
 
     @Override

@@ -14,6 +14,8 @@ import com.classfront.classfrontmod.gun.network.GunAmmoSync;
 import com.classfront.classfrontmod.gun.network.ServerboundShotPacket;
 import com.classfront.classfrontmod.gun.network.TracerSync;
 import com.classfront.classfrontmod.gun.sound.GunSounds;
+import com.classfront.classfrontmod.match.MatchManager;
+import com.classfront.classfrontmod.match.MatchStats;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -88,6 +90,11 @@ public final class ShotVerifier {
 
     public static void handle(Player player, ServerLevel level,
                               ServerboundShotPacket packet) {
+        // 倒地 / 彻底死亡：不能开火（客户端已屏蔽输入，这里是服务端兜底）
+        if (com.classfront.classfrontmod.match.DownedManager.get().isDowned(player)
+                || player.isDeadOrDying()) {
+            return;
+        }
         ItemStack stack = player.getMainHandItem();
         GunItem gun = null;
         if (stack.getItem() instanceof GunItem g) {
@@ -206,6 +213,14 @@ public final class ShotVerifier {
         LAST_SHOT.put(player.getUUID(), clientTick);
         LAST_SHOT_REAL.put(player.getUUID(), nowMs);
         gun.setAmmo(stack, gun.getAmmo(stack) - 1);
+        // 统计：与 GunFire.fire 中 AI 的口径对齐，真人在进行中的对局里开一枪也记一发。
+        // 玩家校验通过后走的是本方法而非 GunFire.fire，漏掉这两行会让结算屏「子弹」恒为 0。
+        MatchManager mm = MatchManager.get();
+        if (mm.isRunning()) {
+            mm.mode().players().addPlayerStat(player.getUUID(), MatchStats.BULLETS, 1);
+            mm.mode().players().addPlayerStat(player.getUUID(),
+                    MatchStats.GUN_USE_PREFIX + gun.getGunId(), 1);
+        }
         broadcastShotSound(player, level, gun);
         TracerSync.send(player, origins, ends, GunFire.TRACER_COLOR);
         GunAmmoSync.send(player, gun, stack);
